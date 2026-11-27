@@ -250,6 +250,7 @@ test("privacy page explains contact-form and third-party data handling", async (
   await expect(page.getByTestId("site-footer-nav").getByRole("link", { name: "Privacy" }))
     .toHaveAttribute("href", "/privacy");
   await expect(page.getByTestId("site-footer")).toContainText("WDZ, LLC, doing business as Rinsesoft");
+  await expect(page.getByTestId("site-footer-wdz")).toHaveAttribute("href", "https://wdz.dev");
 });
 
 test("the site works without JavaScript", async ({ browser }) => {

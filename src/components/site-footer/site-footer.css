@@ -85,14 +85,17 @@
   padding-top: 0;
 }
 
-.attribution a {
+.attribution a,
+.legal a {
   color: var(--text-main);
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
 
 .attribution a:hover,
-.attribution a:focus-visible {
+.attribution a:focus-visible,
+.legal a:hover,
+.legal a:focus-visible {
   text-decoration: underline;
 }
 

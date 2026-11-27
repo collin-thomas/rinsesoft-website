@@ -42,6 +42,7 @@ export default async () => {
       "@type": "ProfessionalService",
       "@id": `${home}#organization`,
       name: company.name,
+      legalName: "WDZ, LLC",
       description:
         "Rinsesoft is a process and technology firm for growing companies. As your fractional CTO and outsourced engineering team, we help revenue grow faster than headcount.",
       url: home,
