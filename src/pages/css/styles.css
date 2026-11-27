@@ -18,9 +18,8 @@
   --border: #d8dfd5;
   --border-strong: #858f85;
   --on-accent: #0a0a0a;
-  --accent-wash: #ccff001c;
-  --grid-line: #5661590d;
-  --panel-shadow: 0 16px 48px #202d2708, 0 2px 6px #202d2705;
+  --on-dark-dim: #c3cbc3;
+  --panel-shadow: 0 1px 2px #202d270a;
   --transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   --max-width: 1280px;
   --space-section: clamp(3.5rem, 7vw, 6rem);
@@ -58,8 +57,6 @@ html {
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   background-color: var(--bg-primary);
-  background-image: radial-gradient(ellipse 85% 720px at 90% 120px, var(--accent-wash), transparent);
-  background-repeat: no-repeat;
   color: var(--text-main);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -122,8 +119,8 @@ a {
 
 .text-link:hover {
   color: var(--text-main);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .section {
@@ -214,6 +211,8 @@ a {
 }
 
 .resource-article-prose p + p,
+.resource-article-prose ul + p,
+.resource-article-prose ol + p,
 .resource-article-prose ol,
 .resource-article-prose ul {
   margin-top: 1.25rem;
@@ -247,8 +246,8 @@ a {
 
 .resource-article-prose a:hover {
   color: var(--text-main);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 ol.guide-steps {

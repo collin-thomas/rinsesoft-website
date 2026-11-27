@@ -43,7 +43,7 @@ export default async () => {
       "@id": `${home}#organization`,
       name: company.name,
       description:
-        "Rinsesoft helps founders improve operations with practical technology leadership and hands-on implementation, with or without an in-house tech team.",
+        "Rinsesoft helps founders and executive teams improve operations and grow, with fractional CTO leadership and outsourced engineering that delivers working systems.",
       url: home,
       logo: new URL(`${base}/img/rinsesoft-insignia-180.webp`, site).toString(),
       sameAs: company.profiles.map((profile) => profile.url),

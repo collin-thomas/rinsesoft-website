@@ -85,6 +85,8 @@ for (const path of paths) {
       await expect(page.getByTestId("site-footer-bascik")).toHaveAttribute("href", "https://bascik.dev");
       await expect(page.getByTestId("site-footer-social").getByRole("link", { name: "YouTube" }))
         .toHaveAttribute("href", "https://www.youtube.com/@bascikdev");
+      // Lazy images load as a visitor scrolls; jumping to the footer can skip past them.
+      for (const image of await page.locator('img[loading="lazy"]').all()) await image.scrollIntoViewIfNeeded();
       await expect.poll(() => page.locator("img").evaluateAll(
         (images) => images.every(
           (image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
@@ -315,11 +317,13 @@ test("the homepage explains delivery and lazily loads the shared founder portrai
 test("the homepage connects expertise and process improvement to business capacity", async ({ page }) => {
   await page.goto("/");
   const section = page.getByTestId("problem-section");
-  await expect(section.getByTestId("owner-situation")).toHaveCount(1);
+  await expect(section.getByTestId("owner-situation")).toHaveCount(2);
+  await expect(section.getByRole("heading", { name: /the business needs engineering/ })).toBeVisible();
+  await expect(page.getByTestId("problem-section-engineering-stage")).toHaveAttribute("href", "/resources/when-to-add-engineering");
   await expect(section.getByRole("heading", { name: /Your expertise built the business/ })).toBeVisible();
   await expect(section).toContainText("clear processes and systems your team can rely on");
   await expect(page.getByTestId("home-hero-approach")).toContainText(
-    "Resolve the bottleneck before adding more technology",
+    "Resolve the constraint before investing in technology",
   );
   await expect(page.getByTestId("home-hero-approach")).toContainText("Compare results with the baseline");
 });
@@ -329,7 +333,7 @@ for (const width of [390, 970, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const situations = await page.getByTestId("owner-situation").all();
-    expect(situations).toHaveLength(1);
+    expect(situations).toHaveLength(2);
     for (const section of situations) {
       const heading = await section.getByRole("heading", { level: 2 }).boundingBox();
       const copy = await section.locator("p").first().boundingBox();
@@ -416,7 +420,7 @@ for (const width of [375, 899, 900, 1440]) {
     await expect(page.getByTestId("site-header").getByRole("img")).toHaveCSS("filter", "none");
     await expect(page.getByTestId("site-footer").getByRole("img")).toHaveCSS("filter", "none");
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 248, 243)");
-    await expect(page.getByTestId("home-hero-approach")).toHaveCSS("background-color", "rgb(238, 240, 232)");
+    await expect(page.getByTestId("home-hero-approach")).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await expect(page.getByTestId("site-header-contact")).toHaveCSS("background-color", "rgb(204, 255, 0)");
     await page.getByTestId("site-header-contact").hover();
     await expect(page.getByTestId("site-header-contact")).toHaveCSS("text-decoration-line", "none");
@@ -445,87 +449,37 @@ for (const width of [375, 899, 900, 1440]) {
   });
 }
 
-for (const width of [390, 1440]) {
-  test(`decorative motion settles without moving content at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const ambient = page.getByTestId("home-hero-ambient");
-    await expect(ambient).toHaveAttribute("aria-hidden", "true");
-    await expect(ambient).toHaveCSS("pointer-events", "none");
-    await expect(page.getByTestId("home-hero-trace")).toHaveCSS("animation-duration", "4s");
-    await expect(page.getByTestId("home-hero-trace")).toHaveCSS("animation-iteration-count", "1");
-    const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
-    const approach = await page.getByTestId("home-hero-approach").boundingBox();
-    await ambient.evaluate(async (element) => {
-      await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished));
-    });
-    expect(await page.getByRole("heading", { level: 1 }).boundingBox()).toEqual(heading);
-    expect(await page.getByTestId("home-hero-approach").boundingBox()).toEqual(approach);
-    await expect(page.getByTestId("home-hero-trace")).toHaveCSS("stroke-dashoffset", "0px");
-    expect(await ambient.evaluate(element =>
-      element.getAnimations({ subtree: true }).every(animation => animation.playState === "finished"),
-    )).toBe(true);
-    await page.getByTestId("home-hero-consultation").click();
-    await expect(page).toHaveURL(/\/contact$/);
-  });
-}
-
-test("decorations stay static with reduced motion and no JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: "reduce", javaScriptEnabled: false });
+test("the homepage has no decorative graphics or animation and works without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
     await page.goto("http://127.0.0.1:8081/");
-    const ambient = page.getByTestId("home-hero-ambient");
-    await expect(ambient).toBeVisible();
-    await expect(page.getByTestId("home-hero-trace")).toHaveCSS("animation-name", "none");
-    expect(await ambient.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
-    for (const card of await page.getByTestId("service-card").all()) {
-      await expect(card.locator("svg")).toHaveAttribute("aria-hidden", "true");
-      await expect(card.locator("svg")).toHaveAttribute("focusable", "false");
-    }
-    await page.getByTestId("home-hero-consultation").click();
-    await expect(page.getByTestId("contact-form")).toBeVisible();
+    const hero = page.getByTestId("home-hero");
+    await expect(hero.locator("svg")).toHaveCount(0);
+    await expect(page.getByTestId("service-card").locator("svg")).toHaveCount(0);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await expect(page.getByTestId("home-hero-consultation")).toBeVisible();
   } finally {
     await context.close();
   }
 });
 
 for (const width of [390, 1440, 1920]) {
-  test(`the page wash spans the viewport, not the text column, at ${width}px`, async ({ page }) => {
+  test(`the page background is flat and spans the viewport at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/about", "/", "/services", "/contact", "/resources"]) {
       await page.goto(path);
       const body = page.locator("body");
-      await expect(body).toHaveCSS("background-image", /radial-gradient/);
-      await expect(body).toHaveCSS("background-repeat", "no-repeat");
+      await expect(body).toHaveCSS("background-image", "none");
       const bounds = await body.boundingBox();
       expect(bounds!.x).toBe(0);
       expect(bounds!.width).toBe(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       const intro = page.getByTestId("page-intro");
-      if (path === "/") {
-        await expect(page.getByTestId("home-hero-ambient")).toHaveCSS("background-image", "none");
-      } else {
+      if (path !== "/") {
         await expect(intro).toHaveCSS("background-image", "none");
         expect((await intro.boundingBox())!.width).toBeLessThanOrEqual(880);
       }
     }
-  });
-}
-
-for (const width of [900, 1024, 1280, 1440, 1920]) {
-  test(`the decorative rail clears the approach card at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/");
-    const railY = await page.getByTestId("home-hero-trace").evaluate((element) => {
-      const path = element as SVGPathElement;
-      const matrix = path.getScreenCTM();
-      if (!matrix) throw new Error("Decorative rail has no screen transform.");
-      return new DOMPoint(800, 56).matrixTransform(matrix).y;
-    });
-    const card = await page.getByTestId("home-hero-approach").boundingBox();
-    expect(card!.y - railY).toBeGreaterThanOrEqual(24);
   });
 }

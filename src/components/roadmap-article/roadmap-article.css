@@ -76,6 +76,6 @@ dd {
 
 a:hover {
   color: var(--text-main);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }

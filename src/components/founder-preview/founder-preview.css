@@ -4,7 +4,6 @@
   padding: clamp(1.5rem, 4vw, 3rem);
   margin-bottom: var(--space-section);
   background: var(--bg-tint);
-  background-image: linear-gradient(120deg, var(--bg-secondary), transparent 70%);
   border: 1px solid var(--border);
   border-radius: 6px;
   align-items: center;

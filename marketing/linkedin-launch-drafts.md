@@ -93,3 +93,51 @@ helps map the path and build the systems to get there.
 today's workflow into a clear, measurable next step.
 
 **Destination:** https://rinsesoft.com/resources/business-problem-roadmap
+
+## 4. The plain-English version
+
+Someone at Thanksgiving asked me what I do.
+
+I started with "process improvement and technology leadership for mid-market
+companies" and watched their eyes glaze over.
+
+The honest answer is simpler: outsourcing.
+
+Most companies don't employ their own lawyers or run their own payroll system.
+Plenty outsource IT. They work with outside firms that do that work every day,
+and hold them accountable for the result.
+
+I do the same thing for engineering and the CTO seat.
+
+Every growing company reaches a point where spreadsheets and determined people
+stop being enough. Systems need to share information. Manual work has to stop
+growing with headcount. Someone has to own the technology decisions.
+
+You can build a department for that. Or you can work with a small senior team
+that improves the process first, builds what's needed, and stays accountable for
+what it does for the business.
+
+I wrote up how to tell when you've reached that point:
+
+https://rinsesoft.com/resources/when-to-add-engineering
+
+## 5. Outsourcing has a reputation problem
+
+Say "outsourced engineering" and people picture a specification thrown over a
+wall to the lowest bidder.
+
+That model fails for a predictable reason: the people doing the work aren't
+responsible for whether it helps the business.
+
+The version that works looks more like a good accounting or law firm:
+
+- Senior people who know your business.
+- A clear answer when something isn't worth doing.
+- Work in defined stages, each with a measure you agreed on first.
+- Your accounts, your data, your experts approving how the work should be done.
+
+Before you sign with anyone, ask what would make them recommend you stop.
+
+More questions worth asking, and what should always stay inside your company:
+
+https://rinsesoft.com/resources/outsourced-engineering

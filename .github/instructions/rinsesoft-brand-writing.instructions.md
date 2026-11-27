@@ -17,6 +17,8 @@ Respect their operational experience. Do not talk down to them or assume they ne
 
 Rinsesoft combines process improvement, senior technology leadership, systems architecture, and hands-on implementation. We help businesses understand what is getting in the way, improve how the work gets done, and build the systems and capabilities that support growth.
 
+The plain description is outsourced engineering and technology leadership. Many companies already rely on outside firms for IT, payroll, or legal work; Rinsesoft plays the same role for engineering and the CTO seat. A visitor should be able to tell from the homepage alone that Rinsesoft offers fractional CTO leadership and outsourced engineering and software development. Name those plainly in supporting positions (the eyebrow above the headline, section copy, meta description), but never as the headline or tagline. We lead with value and differentiators. The core message stays the business outcome ("Stronger operations. Greater capacity to grow."). When the outsourcing comparison appears, explain what makes this version different: a lean senior team, process improvement before software, and accountability for business results rather than hours or tickets. Every growing company reaches a stage where it needs engineering; we are one way to meet that need without building a department.
+
 We do not stop at a report or recommendation. The person shaping the strategy stays accountable for turning it into working systems, alongside the client's people and existing technology partners. Fractional CTO support is one way to provide senior leadership; it is not the whole offer.
 
 ## Core positioning
@@ -28,6 +30,7 @@ We do not stop at a report or recommendation. The person shaping the strategy st
 - Make important work less dependent on individual memory. Turn expertise into clear processes, approved rules, and systems teams can use consistently.
 - Connect recommendations and implementation to a baseline, measurable results, and the next decision.
 - Build in partnership with the client's team and existing IT providers. Keep the people closest to the work involved.
+- Describe delivery at the level an owner or C-suite reader cares about: the outcome, the baseline, the capability delivered, and the return. Keep process descriptions to a few short steps. Leave delivery mechanics (working sessions, sign-offs, status pages) for proposals and detailed pages.
 - Scale in deliberate steps: prove value on a useful starting point, then choose what to expand based on results.
 
 ## Voice
@@ -68,6 +71,7 @@ Avoid positioning Rinsesoft as:
 - A strategy firm that hands over a report and leaves implementation to the client.
 - An AI company whose value is the technology itself.
 - A replacement for the client's expertise, employees, or existing IT partners.
+- The low-cost, hand-over-a-spec kind of outsourcing. When using the word, pair it with senior accountability and business outcomes.
 
 ## Accuracy, privacy, and trust
 
@@ -88,4 +92,5 @@ Before finalizing copy, check:
 - Are the next step and Rinsesoft's accountability understandable?
 - Are claims supported, appropriately qualified, and safe to share?
 - Is the language natural, concise, and free of jargon or hype?
+- When naming business measures such as capacity, error rates, risk, margin, or EBITDA, are they framed as things we agree to measure, not results we promise?
 - Have you avoided em dashes?

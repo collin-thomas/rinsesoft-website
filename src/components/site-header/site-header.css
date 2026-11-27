@@ -24,8 +24,8 @@
 .site-header nav a[aria-current="page"] {
   color: var(--text-main);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .site-header nav .contact-link {

@@ -58,7 +58,7 @@ test("resource links work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   try {
     await page.goto("http://127.0.0.1:8081/");
-    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(5);
+    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(7);
     await page.getByTestId("site-header-resources").click();
     await expect(page).toHaveURL(/\/resources$/);
     await page.getByTestId("resource-card-link").filter({ hasText: "technology roadmap" }).click();
@@ -84,6 +84,8 @@ test("resources are discoverable and article metadata matches visible content", 
     "/resources/trustworthy-ai-assistant",
     "/resources/capture-business-knowledge",
     "/resources/ai-automation-readiness",
+    "/resources/when-to-add-engineering",
+    "/resources/outsourced-engineering",
   ];
   for (const path of ["/resources", ...articlePaths]) {
     await page.goto(path);

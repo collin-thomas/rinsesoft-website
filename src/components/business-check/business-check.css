@@ -81,8 +81,7 @@ button {
 }
 
 .back:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--text-main);
 }
 
 .note,
@@ -96,8 +95,8 @@ button {
 
 .alternative a:hover {
   color: var(--text-main);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 @media (min-width: 900px) {
