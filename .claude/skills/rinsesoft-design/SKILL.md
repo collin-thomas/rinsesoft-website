@@ -58,78 +58,15 @@ Show real substance instead: the actual process, the actual deliverable, a real 
 4. Check keyboard focus, long headings, and the page with JavaScript disabled.
 5. Run `npm run check` and `npm test` (set `PLAYWRIGHT_CHANNEL=chrome` if Playwright's bundled Chromium is not installed).
 
-## Advice from @charles.unemployed
+## General rules and the slop check
 
-Mined from 40 of the channel's 57 shorts (transcripts read in November 2026). Rules are paraphrased. Ones that conflict with the current site are marked as open questions, not instructions.
+The general rules, the catalog of generated-looking patterns, and the exact CSS values live in the user-level `ui-ux-design` skill (`~/.claude/skills/ui-ux-design`). Load it for any design work here. Before calling design work done, build and run its checker:
 
-### Color
+```sh
+node ~/.claude/skills/ui-ux-design/scripts/slop-check.mjs dist
+```
 
-- 60/30/10: about 60% background, 30% a lighter or darker shade of that background for surfaces, 10% accent.
-- The accent goes only on what you want clicked. Squint test: if more than one thing stands out, it is overused. Use less than you think.
-- Keep the two base colors quiet so the accent can be loud. It should be the brightest color on the page.
-- When two colors compete, lower the chroma of one instead of changing both.
-- Tint neutrals slightly toward the brand hue; pure grey looks default. On a colored or dark surface, tint the text toward that surface instead of using pure white or black.
-- Keep one hue across a color ramp. Build ramps in OKLCH so equal lightness looks equal.
-- Prefer alpha borders (`rgb(0 0 0 / 0.12)`) so they sit on any background.
-- Low-contrast text is a common tell. Check it.
-
-### Typography
-
-- Left-align paragraphs. Body at regular weight. Headlines get a tighter line height than body.
-- Sentence case for labels and buttons.
-- Balance headline wraps; no widows.
-- Tabular numerals wherever digits align; right-align numbers in tables.
-- Curly quotes and apostrophes. `text-underline-offset` around 0.2em.
-- Match icon stroke weight to adjacent text and keep one icon set.
-- Use monospace only where it is functionally needed.
-
-### Spacing and layout
-
-- Group by proximity before boxes and dividers. No box inside a box.
-- Nested radii: inner radius = outer radius minus padding.
-- More horizontal than vertical padding in buttons. More space above a heading than below it.
-- Align mixed text sizes on the baseline. Trust optical alignment over pixel values.
-- `100dvh`, not `100vh`. Reserve space so nothing jumps on load.
-- Use familiar layouts. Settle layout and flow before fonts and color.
-
-### Hero
-
-- One title, one idea, one clear primary action.
-- A specific headline beats a generic one.
-- No pill, badge, or eyebrow above the headline unless it carries real information.
-- Show the real product or process. A background must relate to the subject or go.
-
-### Components
-
-- Shadows: several small layered ones, tinted toward the page color, never one large black blur.
-- Button labels say what happens. Never "Submit".
-- Never ship a native `<select>` with only padding and a border. The browser draws its arrow flush against the right edge and ignores the padding. Set `appearance: none`, add right padding of about 3rem, and draw a chevron as a `background-image` positioned `right 1rem center`, in the text color. Add `text-overflow: ellipsis` for long options and check it at phone width.
-- Labels above fields; a placeholder is not a label. Inputs at 16px or more on phones.
-- Forms: confirm progress immediately, hold errors until the person is done with the field.
-- Hover styles inside `@media (hover: hover)`; give touch its own `:active` state.
-- Social proof must be real and specific, or absent.
-
-### Tells that a page was AI-generated
-
-One alone is fine. A page that stacks many is the giveaway.
-
-- Purple or dark gradient heroes, blurry glows, liquid glass, everything in a bordered card.
-- Pills or tags above the headline, pulsing "live" dots, small dots between words, sparkle icons.
-- Numbered section labels such as "01 /", three icon cards in a row, colored left borders on cards, dividers everywhere.
-- Decorative flowcharts, diagrams, or fake UI mock-ups.
-- One italic word in a headline, Instrument Serif, heavy monospace, strongly negative letter spacing.
-- Arrows on every button, all-caps eyebrows on every section, periods at the end of titles.
-- Sections fading in on scroll, endless marquees.
-- Copy: made-up stats, two-word sentences, the words "quiet" and "real", redundant labels.
-- Cream backgrounds and many opacities of one color.
-
-### Motion
-
-- UI animation under 300ms; exits about 20% shorter than entrances; ease-out in, ease-in-out for moves.
-- Popovers grow from their trigger, starting near scale 0.95.
-- The more often something is used, the less it should animate. Respond within 400ms.
-
-### Open questions for this site
+## Open questions for this site
 
 The channel would flag these, and Collin has not asked to change them. Raise them before acting:
 
@@ -138,3 +75,5 @@ The channel would flag these, and Collin has not asked to change them. Raise the
 - Every section has an all-caps eyebrow, and several buttons carry arrows.
 - The page background is an off-white close to "cream".
 - The homepage has a row of three cards.
+- The core headline ("Stronger operations. Greater capacity to grow.") and several section headings are two short sentences, which the checker reports as a tell. Collin has confirmed the headline is core messaging and stays.
+- Hover styles are not wrapped in `@media (hover: hover)`, and copy uses straight apostrophes.
