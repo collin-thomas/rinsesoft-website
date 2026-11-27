@@ -103,6 +103,7 @@ Mined from 40 of the channel's 57 shorts (transcripts read in November 2026). Ru
 
 - Shadows: several small layered ones, tinted toward the page color, never one large black blur.
 - Button labels say what happens. Never "Submit".
+- Never ship a native `<select>` with only padding and a border. The browser draws its arrow flush against the right edge and ignores the padding. Set `appearance: none`, add right padding of about 3rem, and draw a chevron as a `background-image` positioned `right 1rem center`, in the text color. Add `text-overflow: ellipsis` for long options and check it at phone width.
 - Labels above fields; a placeholder is not a label. Inputs at 16px or more on phones.
 - Forms: confirm progress immediately, hold errors until the person is done with the field.
 - Hover styles inside `@media (hover: hover)`; give touch its own `:active` state.
