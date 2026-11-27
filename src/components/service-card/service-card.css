@@ -7,8 +7,10 @@
   box-shadow: var(--panel-shadow);
 }
 
-.card:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .card-number {

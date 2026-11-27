@@ -10,9 +10,11 @@
   cursor: pointer;
 }
 
-.choice:hover {
-  border-color: var(--text-main);
-  box-shadow: 0 0 0 1px var(--text-main);
+@media (hover: hover) {
+  .choice:hover {
+    border-color: var(--text-main);
+    box-shadow: 0 0 0 1px var(--text-main);
+  }
 }
 
 .choice:focus-within {

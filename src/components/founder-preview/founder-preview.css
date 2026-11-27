@@ -21,7 +21,7 @@ header {
 h2 {
   font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 550;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
 

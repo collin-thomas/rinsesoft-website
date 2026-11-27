@@ -9,7 +9,7 @@ h1 {
   font-size: clamp(2.7rem, 4.5vw, 4.15rem);
   font-weight: 550;
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   max-width: 680px;
 }
 
@@ -47,10 +47,12 @@ h1 {
   font-size: 0.8rem;
 }
 
-.starting-point:hover {
-  color: var(--text-main);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .starting-point:hover {
+    color: var(--text-main);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .approach {

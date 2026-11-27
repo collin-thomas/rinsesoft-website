@@ -1,111 +1,39 @@
-.step {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-secondary);
-  margin-bottom: 2rem;
-  overflow: hidden;
-}
-
-.summary {
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) 0;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-
-.phase {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  color: var(--text-main);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  font-size: 0.8rem;
-  letter-spacing: normal;
-}
-
-h3 {
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
-  font-weight: 550;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-  max-width: 800px;
-}
-
-.intro {
-  max-width: 780px;
-  margin-top: 1.25rem;
-  color: var(--text-dim);
-  line-height: 1.8;
-}
-
-.details {
-  padding: 2rem clamp(1.5rem, 4vw, 3rem) 2.5rem;
-  color: var(--text-dim);
-  line-height: 1.8;
-}
-
-h4 {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-main);
-  margin-bottom: 1rem;
-}
-
-ul {
+.service {
   display: grid;
-  gap: 0.75rem 3rem;
-  padding-left: 1.2rem;
-  list-style-type: square;
-}
-
-.outcome {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.5rem clamp(1.5rem, 4vw, 3rem);
-  background: var(--bg-tint);
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3rem) 0;
   border-top: 1px solid var(--border);
 }
 
-.outcome h4 {
-  color: var(--text-main);
-  margin-bottom: 0;
+h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-.outcome p {
-  font-size: 0.9rem;
-  color: var(--text-main);
+.body {
+  max-width: 680px;
+  color: var(--text-dim);
   line-height: 1.8;
-  max-width: 760px;
 }
 
-@media (min-width: 800px) {
-  ul {
-    grid-template-columns: 1fr 1fr;
-  }
+.work {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
 
-  .outcome {
-    grid-template-columns: 190px 1fr;
-    gap: 2rem;
-    align-items: start;
+strong {
+  display: block;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .service {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 4rem;
   }
 }

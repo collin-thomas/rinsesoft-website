@@ -7,7 +7,7 @@
 .message h1 {
   font-size: clamp(2.25rem, 10vw, 3.5rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   margin-bottom: 1.5rem;
   line-height: 1.1;
 }
@@ -35,10 +35,12 @@
   font-size: 0.875rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.button:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }

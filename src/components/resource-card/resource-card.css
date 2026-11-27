@@ -10,10 +10,12 @@ h3 {
   letter-spacing: -0.025em;
 }
 
-a:hover {
-  color: var(--text-main);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    color: var(--text-main);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 a {

@@ -104,10 +104,12 @@ a {
   transition: background 0.2s, border-color 0.2s;
 }
 
-.button:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
 }
 
 .text-link {
@@ -117,10 +119,12 @@ a {
   font-weight: 600;
 }
 
-.text-link:hover {
-  color: var(--text-main);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .text-link:hover {
+    color: var(--text-main);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .section {
@@ -183,7 +187,7 @@ a {
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 
 .resource-article-byline {
@@ -244,10 +248,12 @@ a {
   padding-left: 1.5rem;
 }
 
-.resource-article-prose a:hover {
-  color: var(--text-main);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .resource-article-prose a:hover {
+    color: var(--text-main);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 ol.guide-steps {

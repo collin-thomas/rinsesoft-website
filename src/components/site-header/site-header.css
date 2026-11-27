@@ -40,8 +40,10 @@
   text-decoration: none;
 }
 
-.site-header nav .contact-link:hover {
-  background: var(--accent-hover);
+@media (hover: hover) {
+  .site-header nav .contact-link:hover {
+    background: var(--accent-hover);
+  }
 }
 
 .logo {

@@ -25,20 +25,20 @@ for (const width of [375, 528, 1440]) {
 test("the homepage retains executive positioning and links to a practical roadmap", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("home-hero")).toContainText(
-    "Stronger operations. Greater capacity to grow.",
+    "Stronger margins. A more valuable business.",
   );
   await expect(page.getByTestId("home-hero")).toContainText(
-    "founders and executive teams",
+    "owners and executive teams",
   );
   await expect(page.getByTestId("home-hero")).toContainText(
-    "First, we improve how the work gets done.",
+    "We improve how the work gets done",
   );
   await expect(page.getByTestId("home-hero")).toContainText(
-    "We don't stop at recommendations.",
+    "We don’t stop at a report or a recommendation.",
   );
   await expect(page.getByTestId("home-hero").getByRole("link", { name: /Explore our services/ }))
     .toHaveAttribute("href", "/services");
-  await expect(page).toHaveTitle("Process Improvement & Technology Leadership | Rinsesoft");
+  await expect(page).toHaveTitle("Process and Technology Firm for Growing Companies | Rinsesoft");
   await page.getByTestId("resources-list").getByTestId("resource-card-link")
     .filter({ hasText: "technology roadmap" }).click();
   await expect(page).toHaveURL(/\/resources\/business-problem-roadmap$/);
@@ -70,7 +70,7 @@ test("resource links work without JavaScript", async ({ browser }) => {
     await page.goto("/resources");
     await page.getByTestId("resource-card-link").filter({ hasText: "trust AI to answer questions" }).click();
     await expect(page).toHaveURL(/\/resources\/trustworthy-ai-assistant$/);
-    await expect(page.getByTestId("ai-assistant-guide")).toContainText("The important question isn't whether AI can answer.");
+    await expect(page.getByTestId("ai-assistant-guide")).toContainText("The important question isn’t whether AI can answer.");
     await page.goto("/resources/ai-automation-readiness");
     await expect(page.getByRole("heading", { name: "An illustrative example: handling routine customer updates" })).toHaveCount(1);
   } finally {

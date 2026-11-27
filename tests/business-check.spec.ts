@@ -4,17 +4,17 @@ const branches = [
   { priority: "Everything comes back to me.", question: "What pulls you back into the day-to-day?",
     answers: [
       { choice: "People need my approval.", result: "Start with decision ownership." },
-      { choice: "I'm the one with the answers.", result: "Make one answer easier to find." },
+      { choice: "I’m the one with the answers.", result: "Make one answer easier to find." },
     ] },
   { priority: "More work. More friction.", question: "Where does the extra work show up?",
     answers: [
       { choice: "We keep doing the same work twice.", result: "Trace the duplicate work." },
       { choice: "Work gets stuck between people.", result: "Look at the gap between tasks." },
     ] },
-  { priority: "I can't get a clear picture.", question: "What's hardest to see clearly?",
+  { priority: "I can’t get a clear picture.", question: "What’s hardest to see clearly?",
     answers: [
-      { choice: "Where we're making or losing money.", result: "Follow the effort behind one sale." },
-      { choice: "What's happening right now.", result: "Agree what an honest status looks like." },
+      { choice: "Where we’re making or losing money.", result: "Follow the effort behind one sale." },
+      { choice: "What’s happening right now.", result: "Agree what an honest status looks like." },
     ] },
 ];
 
@@ -67,7 +67,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
         await expect(page.getByTestId("business-check-next")).toBeHidden();
         await expect(page.getByRole("radio")).toHaveCount(0);
         const booking = page.getByTestId("check-result-schedule").filter({ visible: true });
-        await expect(booking).toHaveText("Continue this discussion with us ↗");
+        await expect(booking).toHaveText("Continue this discussion with us");
         await expect(booking).toHaveAttribute("href",
           await page.getByTestId("call-bar-schedule").getAttribute("href") ?? "");
         await expect(booking).toHaveAttribute("target", "_blank");
@@ -100,7 +100,7 @@ test("back, changed answers, restart, and page restoration keep the right branch
   await page.getByRole("radio", { name: /People need my approval/ }).check();
   await page.getByTestId("business-check-back").click();
   await expect(page.getByRole("radio", { name: /People need my approval/ })).not.toBeChecked();
-  await page.getByRole("radio", { name: /I'm the one with the answers/ }).check();
+  await page.getByRole("radio", { name: /I’m the one with the answers/ }).check();
   await expect(page.getByRole("heading", { name: "Make one answer easier to find." })).toBeVisible();
   await page.getByTestId("business-check-back").click();
   await page.getByTestId("business-check-back").click();

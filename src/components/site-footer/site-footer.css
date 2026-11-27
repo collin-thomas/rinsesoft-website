@@ -38,10 +38,12 @@
   font-weight: 550;
 }
 
-.page-links a:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .page-links a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .social-links {

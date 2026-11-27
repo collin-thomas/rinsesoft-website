@@ -14,7 +14,7 @@
 h2 {
   font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 550;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   line-height: 1.2;
 }
 
@@ -34,10 +34,12 @@ p {
   color: var(--text-main);
 }
 
-.cta .action:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+@media (hover: hover) {
+  .cta .action:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
 }
 
 .cta :focus-visible {

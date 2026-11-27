@@ -157,7 +157,7 @@ test("owner bottleneck funnel preserves context in a valid native inquiry", asyn
   await expect(page).toHaveURL(/\/owner-bottlenecks#talk$/);
   await expect(page.getByTestId("contact-section")).toBeInViewport();
   await expect(page.getByTestId("contact-section").getByRole("heading", { level: 2 }))
-    .toHaveText("Let's talk through what keeps coming back to you.");
+    .toHaveText("Let’s talk through what keeps coming back to you.");
   await expect(page.getByTestId("contact-section-submit")).toHaveText("Request a conversation");
   const form = page.getByTestId("contact-form");
   await expect(form).toHaveAttribute("action", "/success");
@@ -296,7 +296,7 @@ test("company pages have unique metadata and navigable primary links", async ({ 
   await page.getByTestId("site-header-services").click();
   await expect(page.getByTestId("engagement-step")).toHaveCount(3);
   await page.getByTestId("site-header-about").click();
-  await expect(page.getByRole("heading", { name: /Technical depth/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /You work directly with our principal/ })).toBeVisible();
   await expect(page.getByTestId("founder-profile").getByRole("img")).toHaveAttribute("src", "/img/collin-thomas-2026.webp");
   await page.getByTestId("discovery-cta-contact").click();
   await expect(page.getByTestId("contact-form")).toBeVisible();
@@ -321,7 +321,7 @@ test("the homepage connects expertise and process improvement to business capaci
   await expect(section.getByRole("heading", { name: /the business needs engineering/ })).toBeVisible();
   await expect(page.getByTestId("problem-section-engineering-stage")).toHaveAttribute("href", "/resources/when-to-add-engineering");
   await expect(section.getByRole("heading", { name: /Your expertise built the business/ })).toBeVisible();
-  await expect(section).toContainText("clear processes and systems your team can rely on");
+  await expect(section).toContainText("processes and systems the whole company can use");
   await expect(page.getByTestId("home-hero-approach")).toContainText(
     "Resolve the constraint before investing in technology",
   );
@@ -369,31 +369,26 @@ for (const width of [390, 970, 1440]) {
     await expect(page).toHaveURL(/\/services$/);
   });
 
-  test(`engagement cards keep their introduction under the title at ${width}px`, async ({ page }) => {
+  test(`services read as a short document with shared terms at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/services");
-    const cards = page.getByTestId("engagement-step");
-    await expect(cards).toHaveCount(3);
-    for (const card of await cards.all()) {
-      await expect(card).not.toContainText(/months|multi-year|focused sprint/i);
-      const heading = await card.getByRole("heading", { level: 3 }).boundingBox();
-      const intro = await card.locator("header > p").boundingBox();
+    const services = page.getByTestId("engagement-step");
+    await expect(services).toHaveCount(3);
+    for (const service of await services.all()) {
+      await expect(service).not.toContainText(/months|multi-year|focused sprint|leave with|handover/i);
+      await expect(service).toContainText("Typical work");
+      const heading = await service.getByRole("heading", { level: 3 }).boundingBox();
+      const copy = await service.locator("p").first().boundingBox();
       expect(heading).not.toBeNull();
-      expect(intro).not.toBeNull();
-      expect(intro!.y).toBeGreaterThan(heading!.y + heading!.height);
-      expect(intro!.x).toBe(heading!.x);
-      await expect(card.getByRole("heading", { name: "What we focus on" })).toBeVisible();
-      await expect(card.getByRole("heading", { name: "How we partner" })).toBeVisible();
-      await expect(card).not.toContainText(/leave with|handover/i);
-      const cardBox = await card.boundingBox();
-      const outcomeBox = await card.getByTestId("engagement-step-outcome").boundingBox();
-      const scopeBox = await card.getByRole("list").boundingBox();
-      expect(cardBox).not.toBeNull();
-      expect(outcomeBox).not.toBeNull();
-      expect(scopeBox).not.toBeNull();
-      expect(outcomeBox!.y).toBeGreaterThan(scopeBox!.y + scopeBox!.height);
-      expect(Math.abs(outcomeBox!.width - cardBox!.width)).toBeLessThanOrEqual(2);
+      expect(copy).not.toBeNull();
+      if (width >= 900) expect(heading!.x + heading!.width).toBeLessThanOrEqual(copy!.x);
+      else expect(copy!.y).toBeGreaterThan(heading!.y + heading!.height);
     }
+    const terms = page.getByTestId("engagement-terms");
+    await expect(terms.getByRole("listitem")).toHaveCount(6);
+    await expect(terms).toContainText("You own what we build.");
+    await expect(page.getByTestId("services-ai-guide")).toHaveAttribute("href", "/resources/ai-automation-readiness");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 
   test(`company experience copy sits below its heading at ${width}px`, async ({ page }) => {
@@ -401,7 +396,7 @@ for (const width of [390, 970, 1440]) {
     await page.goto("/");
     const section = page.getByTestId("founder-preview");
     const heading = section.getByRole("heading", { level: 2 });
-    const copy = section.getByText("Rinsesoft is a founder-led practice", { exact: false });
+    const copy = section.getByText("Rinsesoft is a founder-led process and technology firm", { exact: false });
     const headingBox = await heading.boundingBox();
     const copyBox = await copy.boundingBox();
     expect(headingBox).not.toBeNull();

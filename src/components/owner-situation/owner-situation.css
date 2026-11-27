@@ -15,8 +15,6 @@ h2 {
 .body {
   color: var(--text-dim);
   line-height: 1.8;
-  padding-left: clamp(1.5rem, 3vw, 2rem);
-  border-left: 2px solid var(--border);
 }
 
 p {

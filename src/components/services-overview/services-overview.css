@@ -21,8 +21,10 @@
   transition: border-color 0.2s, color 0.2s;
 }
 
-.services-link:hover {
-  border-color: var(--text-main);
+@media (hover: hover) {
+  .services-link:hover {
+    border-color: var(--text-main);
+  }
 }
 
 @media (min-width: 1100px) {

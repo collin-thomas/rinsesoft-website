@@ -11,7 +11,7 @@ h1 {
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
 }
 
 .intro p {
@@ -80,8 +80,10 @@ button {
   font-size: 0.85rem;
 }
 
-.back:hover {
-  border-color: var(--text-main);
+@media (hover: hover) {
+  .back:hover {
+    border-color: var(--text-main);
+  }
 }
 
 .note,
@@ -93,10 +95,12 @@ button {
   margin-top: 1.75rem;
 }
 
-.alternative a:hover {
-  color: var(--text-main);
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .alternative a:hover {
+    color: var(--text-main);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 @media (min-width: 900px) {

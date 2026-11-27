@@ -73,9 +73,11 @@
   transition: var(--transition);
 }
 
-.meeting-link:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+@media (hover: hover) {
+  .meeting-link:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }
 
 .contact-header .email-prompt {
@@ -161,9 +163,11 @@ textarea:focus {
   font-size: 0.875rem;
 }
 
-.submit-button:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+@media (hover: hover) {
+  .submit-button:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }
 
 @media (min-width: 900px) {

@@ -7,7 +7,7 @@
 h2 {
   font-size: clamp(2rem, 3.5vw, 2.8rem);
   font-weight: 550;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
 
