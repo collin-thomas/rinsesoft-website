@@ -58,7 +58,7 @@ test("resource links work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   try {
     await page.goto("http://127.0.0.1:8081/");
-    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(7);
+    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(8);
     await page.getByTestId("site-header-resources").click();
     await expect(page).toHaveURL(/\/resources$/);
     await page.getByTestId("resource-card-link").filter({ hasText: "technology roadmap" }).click();
@@ -86,6 +86,7 @@ test("resources are discoverable and article metadata matches visible content", 
     "/resources/ai-automation-readiness",
     "/resources/when-to-add-engineering",
     "/resources/outsourced-engineering",
+    "/resources/outsourcing-renamed",
   ];
   for (const path of ["/resources", ...articlePaths]) {
     await page.goto(path);
@@ -119,4 +120,15 @@ test("resources are discoverable and article metadata matches visible content", 
   }
   await page.goto("/");
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
+});
+
+test("the renamed-outsourcing article links to the outsourced engineering guide and cites its sources", async ({ page }) => {
+  await page.goto("/resources/outsourcing-renamed");
+  const guide = page.getByTestId("outsourcing-word-guide");
+  for (const source of ["devsu", "exploding-topics", "axios", "acciyo"]) {
+    await expect(guide.getByTestId(`outsourcing-word-guide-source-${source}`)).toHaveAttribute("href", /^https:\/\//);
+  }
+  await guide.getByTestId("outsourcing-word-guide-outsourced").click();
+  await expect(page).toHaveURL(/\/resources\/outsourced-engineering$/);
+  await expect(page.getByTestId("outsourced-engineering-guide")).toBeVisible();
 });
