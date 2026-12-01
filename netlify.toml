@@ -21,3 +21,16 @@
   for = "/img/og/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Rinsesoft Racing has its own site.
+[[redirects]]
+  from = "/racing"
+  to = "https://rinsesoftracing.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/racing/*"
+  to = "https://rinsesoftracing.com/:splat"
+  status = 301
+  force = true
