@@ -12,8 +12,8 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@bascik/bascik": "1.0.0",
-    "@bascik/language-server": "1.0.0",
+    "@bascik/bascik": "1.2.0",
+    "@bascik/language-server": "1.1.2",
     "@playwright/test": "1.64.1",
     "lighthouse": "13.5.0",
     "parse5": "8.1.0"
