@@ -23,8 +23,8 @@ ul {
   font-stretch: var(--heading-width);
   letter-spacing: -0.02em;
   line-height: 1.2;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   transition: color 0.2s, text-decoration-color 0.2s;
 }

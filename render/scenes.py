@@ -112,7 +112,7 @@ def leather():
 
 
 # ---- Parts. x runs right, z towards the camera, y up; put() turns that into Blender's axes. ----
-ALU, DARK, WOOD = "aluminium", "dark", "walnut"
+ALU, DARK = "aluminium", "dark"
 meshes = {}
 origin = [0.0, 0.0, 0.0]  # x, z and turn of the group being placed
 
@@ -145,7 +145,7 @@ def solid(points, faces, mat, smooth=False):
     verts, polys, boards, smooths = meshes.setdefault(mat, ([], [], [], []))
     first = len(verts)
     verts.extend(points)
-    board = (random.random() * 40, random.random() * 40, random.random() * 40)
+    board = tuple(random.random() * 40 for _ in range(3))
     for face in faces:
         polys.append([first + i for i in face])
         boards.append(board)
@@ -155,10 +155,9 @@ def solid(points, faces, mat, smooth=False):
 BOX = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
 
 
-def box(x, y, z, w, h, d, mat, h_left=None):
-    """x and z: centre. y: underside. h_left: a lower left side, for a sloping roof."""
-    left = h if h_left is None else h_left
-    points = [put(x + sx * w / 2, y + sy * (h if sx > 0 else left), z + sz * d / 2) for sx in (-1, 1) for sy in (0, 1) for sz in (-1, 1)]
+def box(x, y, z, w, h, d, mat):
+    """x and z: centre. y: underside."""
+    points = [put(x + sx * w / 2, y + sy * h, z + sz * d / 2) for sx in (-1, 1) for sy in (0, 1) for sz in (-1, 1)]
     solid(points, BOX, mat)
 
 
@@ -185,15 +184,6 @@ def softbox(at, target, w, h, power, colour=(1, 1, 1)):
     o.location = put(*at)
     o.rotation_euler = (put(*target) - o.location).to_track_quat("-Z", "Y").to_euler()
     o.visible_camera = False
-    scene.collection.objects.link(o)
-
-
-def sun(azimuth, elevation, power, angle=3):
-    lamp = bpy.data.lights.new("sun", "SUN")
-    lamp.energy, lamp.angle, lamp.color = power, math.radians(angle), (1, .965, .91)
-    o = bpy.data.objects.new("sun", lamp)
-    a, e = math.radians(azimuth), math.radians(elevation)
-    o.rotation_euler = (-put(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(o)
 
 
@@ -227,24 +217,6 @@ def camera(at, azimuth, elevation, distance, fov, blur=0, shift=(0, 0), focus=No
     scene.camera = o
 
 
-def floor(catch=True, mat=None, size=600):
-    mesh = bpy.data.meshes.new("floor")
-    mesh.from_pydata([(-size, -size, 0), (size, -size, 0), (size, size, 0), (-size, size, 0)], [], [(0, 1, 2, 3)])
-    o = bpy.data.objects.new("floor", mesh)
-    if mat:
-        mesh.materials.append(mat)
-    o.is_shadow_catcher = catch
-    scene.collection.objects.link(o)
-
-
-def evening():
-    """The dark band: a floor as black as the page, one light on the work."""
-    sky(.10, .02)
-    softbox((-16, 15, 12), (0, 3, 0), 9, 9, 5200, (1, .97, .93))
-    softbox((18, 9, -10), (0, 3, 0), 5, 10, 2600, (.95, .97, 1))
-    floor(False, material("ground", 0, .55, (.0026, .0024, .0023))[0])
-
-
 def bench():
     """Black leather under three soft lights: how every assembly is shown."""
     roll(-60, 0, 160, .1, "leather")
@@ -255,21 +227,47 @@ def bench():
 
 
 # One end of the walnut part, (x, z): two dovetail tails that widen toward their ends at a 1:6 slope, so the
-# joint can't pull apart. The grain runs along the part, through the tails.
+# joint can't pull apart. The grain runs along the part, through the tails. The aluminium keeps a ledge under each
+# tail, so the walnut can't drop through; screws up through the ledge, out of sight, stop it lifting out.
 TAILS = [(2.4, -3), (2.4, -2.2), (4.5, -2.55), (4.5, -.35), (2.4, -.7), (2.4, .7), (4.5, .35), (4.5, 2.55), (2.4, 2.2), (2.4, 3)]
+LEDGE = .8
+
+
+def part(left, right, y, h, mat):
+    """One solid between two ends, each a list of (x, z) from far to near: plain, or cut with TAILS down to the ledge."""
+    points, faces = [], []
+
+    def face(*corners):
+        faces.append(tuple(range(len(points), len(points) + len(corners))))
+        points.extend(put(x, y + up, z) for x, up, z in corners)
+
+    def wall(a, b, low, high):
+        face((a[0], low, a[1]), (a[0], high, a[1]), (b[0], high, b[1]), (b[0], low, b[1]))
+
+    for end in (left, right[::-1]):
+        for a, b in zip(end, end[1:]):
+            wall(a, b, LEDGE, h)
+        wall(end[0], end[-1], 0, LEDGE)
+        for tail in (end[1:5], end[5:9]):
+            if tail and len(end) > 2:
+                face(*[(x, LEDGE, z) for x, z in tail])
+    wall(left[-1], right[-1], 0, h)
+    wall(right[0], left[0], 0, h)
+    face(*[(x, h, z) for x, z in right + left[::-1]])
+    face(*[(x, 0, z) for x, z in (left[0], left[-1], right[-1], right[0])])
+    solid(points, faces, mat)
 
 
 def bar(left, right, sockets="", mat="brushed", h=2.4):
     """An aluminium part from left to right. "l" and "r" in sockets: that end is cut to take a walnut tail."""
-    gap = .02
-    near = [(left + x + gap, z) for x, z in TAILS] if "l" in sockets else [(left, -3), (left, 3)]
-    far = [(right - x - gap, z) for x, z in reversed(TAILS)] if "r" in sockets else [(right, 3), (right, -3)]
-    prism(near + far, 0, h, mat)
+    near = [(left + x + .02, z) for x, z in TAILS] if "l" in sockets else [(left, -3), (left, 3)]
+    far = [(right - x - .02, z) for x, z in TAILS] if "r" in sockets else [(right, -3), (right, 3)]
+    part(near, far, 0, h, mat)
 
 
-def key(x=0, lift=0, mat="walnut-slab"):
-    """The walnut part, a tail at each end, seated at x or held above it."""
-    prism([(x - t + .02, z) for t, z in TAILS] + [(x + t - .02, z) for t, z in reversed(TAILS)], lift, 2.42, mat)
+def key(x=0, lift=0, mat="walnut-slab", h=2.42):
+    """The walnut part, a tail at each end. Seated at x, or held above it."""
+    part([(x - t + .02, z) for t, z in TAILS], [(x + t - .02, z) for t, z in TAILS], lift, h, mat)
 
 
 def assembly(stage):
@@ -317,8 +315,10 @@ def guide(idea):
         camera((0, 1, 0), 30, 38, 40, 36)
     elif idea == "beam":  # an outside part, joined to yours
         notch = [(z, 2.4 - x) for x, z in TAILS]
-        prism([(-60, 0), (-60, -7), (60, -7), (60, 0), *reversed(notch)], 0, 2.4, "brushed")
-        prism([*notch, (3, 60), (-3, 60)], 0, 2.42, "walnut-beam")
+        prism([(-60, 0), (-60, -7), (60, -7), (60, 0), *reversed(notch)], LEDGE, 2.4 - LEDGE, "brushed")
+        prism([(-60, 0), (-60, -7), (60, -7), (60, 0)], 0, LEDGE, "brushed")
+        with within(0, 2.4, 90):
+            part([(-60, -3), (-60, 3)], [(x - .02, z) for x, z in TAILS], 0, 2.42, "walnut-beam")
         camera((0, 1, 1), 34, 40, 46, 36)
     elif idea == "steps":  # one seated, the next ones in order
         bar(-70, -13, "r")
@@ -369,15 +369,10 @@ def place_scene():
         softbox((20, 14, -16), (8, 0, -2), 16, 3, 2600, (1, .97, .93))
         softbox((26, 9, 10), (12, 0, 2), 4, 9, 600, (.95, .97, 1))
         camera((0, 0, 0), 16, 58, 28, 40, blur=2.4, focus=(8, 0, 0))
-    elif name == "fifth":
-        stacks()
-        evening()
-        camera((0, 3, 1.2), 14, 14, 74, 21)
     elif name in ("hero", "hero-tall", "joint"):  # a walnut part made to fit: what we build, seated in what is there
-        gap, lift = .015, 3.4 if name == "joint" else 0
-        for side in (-1, 1):
-            prism([(side * (x + gap), z) for x, z in TAILS] + [(side * 60, 3), (side * 60, -3)], 0, 3, "brushed")
-        prism([(x - gap, z) for x, z in TAILS] + [(gap - x, z) for x, z in reversed(TAILS)], lift, 3.02, "walnut-slab")
+        bar(-60, 0, "r", h=3)
+        bar(0, 60, "l", h=3)
+        key(lift=3.4 if name == "joint" else 0, h=3.02)
         roll(-60, 0, 160, .1, "leather")
         sky(.22, .04)
         softbox((-9, 13, 3), (0, 1, 0), 7, 7, 1100, (1, .97, .93))
@@ -392,6 +387,15 @@ def place_scene():
     elif name.startswith("guide-"):  # one idea per guide
         guide(name.removeprefix("guide-"))
         bench()
+    elif name.startswith("blend-"):  # metal for rules, walnut for AI, and the two as one part
+        kind = name.removeprefix("blend-")
+        seam = {"rules": 5, "ai": -5, "both": 0}[kind]
+        if kind != "ai":
+            bar(seam - 11, seam + 2.4, "r")
+        if kind != "rules":
+            part([(seam + 2.4 - t + .02, z) for t, z in TAILS], [(seam + 11, -3), (seam + 11, 3)], 0, 2.42, "walnut-slab")
+        bench()
+        camera((0, .9, 0), 30, 36, 44, 34)
     elif name == "leather":  # a hide, lit low from one side
         roll(-60, 0, 160, .1, "leather")
         sky(.10, .02)
@@ -406,7 +410,6 @@ place_scene()
 library = {
     ALU: lambda: aluminium("aluminium", roughness=.34),
     DARK: lambda: aluminium("dark", (.12, .125, .13), .42),
-    WOOD: lambda: walnut("walnut"),
     "walnut-slab": lambda: walnut("walnut-slab", (.10, 1, 1), .75, .08),
     "walnut-beam": lambda: walnut("walnut-beam", (1, .06, 1), .5, .08),
     "brushed": lambda: aluminium("brushed", (.56, .57, .58), .30, (.012, 1, 1), 70, .28, .03),

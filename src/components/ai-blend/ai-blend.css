@@ -1,0 +1,49 @@
+.blend {
+  padding-block: var(--space-section);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.blend :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+p {
+  color: var(--on-ink-dim);
+}
+
+.lead {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+ul {
+  display: grid;
+  gap: 2.5rem 2rem;
+  margin-block: clamp(2.5rem, 5vw, 4rem) 2rem;
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+h3 {
+  margin-block: 1.25rem 0.5rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+@media (min-width: 800px) {
+  ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

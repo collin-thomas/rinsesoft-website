@@ -14,7 +14,7 @@ const branches = [
   { priority: "I can’t get a clear picture.", question: "What’s hardest to see clearly?",
     answers: [
       { choice: "Where we’re making or losing money.", result: "Follow the effort behind one sale." },
-      { choice: "What’s happening right now.", result: "Agree what an honest status looks like." },
+      { choice: "What’s happening right now.", result: "Agree on one definition of current status." },
     ] },
 ];
 

@@ -5,10 +5,11 @@ One guide preview: its picture, title, and summary. The whole card is the link.
 @prop href - Guide URL.
 @prop image - Large picture URL.
 @prop images - Responsive picture sources.
+@prop sizes - Rendered picture width.
 -->
 <article class="card" data-testid="resource-card">
   <img data-bascik-attr-src="image" data-bascik-attr-srcset="images" alt="" width="1600" height="1000" loading="lazy" decoding="async"
-    sizes="(min-width: 900px) 50vw, (min-width: 600px) 45vw, 100vw">
+    data-bascik-attr-sizes="sizes">
   <div>
     <h3><a class="link" data-bascik-attr-href="href" data-bascik-prop-title data-testid="resource-card-link"></a></h3>
     <p data-bascik-prop-description></p>

@@ -8,7 +8,9 @@ declare global {
 
 const paths = [
   "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
-  "/resources", "/resources/business-problem-roadmap", "/privacy", "/success", "/404",
+  "/resources", "/privacy", "/success", "/404",
+  ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "capture-business-knowledge",
+    "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`),
 ];
 
 const unlisted = ["/success", "/404"];
@@ -67,7 +69,7 @@ for (const path of paths) {
 }
 
 for (const path of paths) {
-  for (const width of [360, 375, 639, 640, 799, 800, 899, 900, 901, 1099, 1100, 1440, 1920, 3840, 5120]) {
+  for (const width of [360, 375, 459, 460, 489, 490, 599, 600, 639, 640, 699, 700, 799, 800, 899, 900, 901, 999, 1000, 1099, 1100, 1440, 1920, 2560, 3840, 5120, 7680]) {
     test(`${path} renders without overflow or external assets at ${width}px`, async ({ page }) => {
       const errors: string[] = [];
       const external: string[] = [];
@@ -303,16 +305,18 @@ test("the homepage asks one question and answers it with four goals", async ({ p
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where do you want to take your business?");
   await expect(page.getByTestId("goal-list-item")).toHaveCount(4);
+  await expect(page.getByTestId("ai-blend-item")).toHaveCount(3);
+  await page.getByTestId("ai-blend-guide").click();
+  await expect(page).toHaveURL(/\/resources\/trustworthy-ai-assistant$/);
 });
 
-test("no sentence ends in a preposition and no heading is two short sentences", async ({ page }) => {
-  const pages = ["/", "/services", "/how-we-work", "/about", "/contact", "/resources", "/owner-bottlenecks", "/404",
-    ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "capture-business-knowledge",
-      "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`)];
-  for (const path of pages) {
+test("no sentence ends in a preposition and no heading is two short sentences", async ({ browser }) => {
+  // Without JavaScript, the business check shows all of its results at once.
+  const page = await (await browser.newContext({ javaScriptEnabled: false, baseURL: "http://127.0.0.1:8081" })).newPage();
+  for (const path of paths) {
     await page.goto(path);
     const text = await page.getByTestId("main-content").innerText();
-    const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around)[.?!:](?=\s|$)/gi) ?? [];
+    const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around|like)[.?!:](?=\s|$)/gi) ?? [];
     expect(endings, path).toEqual([]);
     for (const heading of await page.getByRole("heading").allInnerTexts()) {
       expect(heading.replace(/^\d\. /, "").match(/[.?!](?=\s|$)/g)?.length ?? 0, `${path}: ${heading}`).toBeLessThanOrEqual(1);
