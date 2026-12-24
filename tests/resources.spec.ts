@@ -6,8 +6,9 @@ for (const width of [375, 528, 1440]) {
     await page.goto("/resources/business-problem-roadmap");
     const backLink = page.getByTestId("article-byline-resources");
     const contactLink = page.getByTestId("roadmap-article-contact");
+    await expect(backLink).toHaveCSS("display", "block"); // a flex item in the byline
+    await expect(contactLink).toHaveCSS("display", "inline-block");
     for (const link of [backLink, contactLink]) {
-      await expect(link).toHaveCSS("display", /^(inline-)?block$/); // block when it is a flex item
       await expect(link).toHaveCSS("font-weight", "600");
       await expect(link).toHaveCSS("padding-top", "12px");
       await expect(link).toHaveCSS("padding-bottom", "12px");

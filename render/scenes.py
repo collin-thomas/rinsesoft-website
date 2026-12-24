@@ -640,7 +640,7 @@ def landscape(step=.55, cell=.4):
     for points, faces in sheets.values():
         solid(points, faces, "walnut-sheet")
 
-    # The road: one ribbon of polished metal that follows every bend and ends at the crest, where the land does.
+    # The road: one ribbon of polished metal that follows every bend and ends at the crest, before its far side shows.
     points, count = [], int((z1 + 4 + 77) / .2)
     for k in range(count + 1):
         z = z1 + 4 - k * .2

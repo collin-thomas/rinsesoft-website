@@ -20,7 +20,7 @@ export function ogContent(source: string, file: string): { headline: string; des
   if (!headline || !description) {
     throw new Error(`OG image requires exactly one nonempty h1 and a meta description: ${file}`);
   }
-  // The page's first picture. The leather closes every page, and the homepage's picture has a tall version for phones.
+  // The page's first picture. The leather is a closing band, not a page's picture, and the homepage's picture has a tall version for phones.
   const found = elements.filter((element) => element.tagName === "img")
     .map((element) => element.attrs.find((attr) => attr.name === "src")?.value ?? "")
     .find((src) => src.startsWith("/img/scenes/") && !src.includes("/leather-"));
