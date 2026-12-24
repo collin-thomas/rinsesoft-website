@@ -1,6 +1,9 @@
 import { parse, type DefaultTreeAdapterMap } from "parse5";
 
-export function ogContent(source: string, file: string): { headline: string; description: string } {
+/** The homepage's picture, for pages without one of their own. */
+export const homePicture = "/img/scenes/hero-1700.webp";
+
+export function ogContent(source: string, file: string): { headline: string; description: string; picture: string } {
   const elements: DefaultTreeAdapterMap["element"][] = [];
   function visit(node: DefaultTreeAdapterMap["node"]): void {
     if ("tagName" in node) elements.push(node);
@@ -17,5 +20,10 @@ export function ogContent(source: string, file: string): { headline: string; des
   if (!headline || !description) {
     throw new Error(`OG image requires exactly one nonempty h1 and a meta description: ${file}`);
   }
-  return { headline, description };
+  // The page's first picture. The leather is a closing band, not a page's picture, and the homepage's picture has a tall version for phones.
+  const found = elements.filter((element) => element.tagName === "img")
+    .map((element) => element.attrs.find((attr) => attr.name === "src")?.value ?? "")
+    .find((src) => src.startsWith("/img/scenes/") && !src.includes("/leather-"));
+  const picture = !found || found.includes("/hero-") ? homePicture : found;
+  return { headline, description, picture };
 }

@@ -1,0 +1,6 @@
+.stages {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: var(--space-section);
+  list-style: none;
+}

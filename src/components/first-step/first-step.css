@@ -1,0 +1,26 @@
+.step {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: var(--space-section);
+}
+
+p {
+  margin-block: 1.5rem 1rem;
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+@media (min-width: 900px) {
+  .step {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}

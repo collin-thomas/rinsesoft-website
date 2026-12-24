@@ -1,0 +1,16 @@
+<!-- @bascik
+One kind of business: its picture, its name, and a problem its owners will know.
+@prop title - The kind of business.
+@prop text - The problem, in one sentence.
+@prop image - Large picture URL.
+@prop images - Responsive picture sources.
+@prop alt - What the picture shows.
+-->
+<li class="card" data-testid="industry-card">
+  <img class="picture" data-bascik-attr-src="image" data-bascik-attr-srcset="images" data-bascik-attr-alt="alt" width="1200" height="800"
+    loading="lazy" decoding="async" sizes="auto, (min-width: 1360px) 408px, (min-width: 1000px) 31vw, (min-width: 600px) 46vw, 42vw">
+  <div>
+    <h3 data-bascik-prop-title></h3>
+    <p data-bascik-prop-text></p>
+  </div>
+</li>

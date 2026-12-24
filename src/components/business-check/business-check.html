@@ -2,10 +2,9 @@
 Two-question, branching business conversation with readable no-script outcomes.
 -->
 <section class="check" data-testid="business-check">
-  <header class="intro" data-testid="business-check-intro">
-    <span class="eyebrow">Start with your business, not the technology</span>
+  <header class="intro knurled" data-testid="business-check-intro">
     <h1>What’s getting in your way?</h1>
-    <p>Two questions. A practical place to start. No email needed.</p>
+    <p>Answer two questions for a practical place to start. No email needed.</p>
   </header>
   <p id="fallback">Choose the situation below that sounds familiar, or enable JavaScript for a two-question walkthrough.</p>
   <form id="check-form" action="/business-check" method="GET" aria-label="Find a business starting point" aria-describedby="instruction" data-testid="business-check-form">
@@ -31,14 +30,14 @@ Two-question, branching business conversation with readable no-script outcomes.
         <div class="choices">
           <check-choice data-bascik-prop-group="owner" data-bascik-prop-value="decisions"
             data-bascik-prop-title="People need my approval."
-            data-bascik-prop-text="Even familiar decisions wait until I can weigh in." />
+            data-bascik-prop-text="Even familiar decisions wait until I have time for them." />
           <check-choice data-bascik-prop-group="owner" data-bascik-prop-value="answers"
             data-bascik-prop-title="I’m the one with the answers."
             data-bascik-prop-text="Details live in my head, my inbox, or places only I know to check." />
         </div>
       </fieldset>
       <fieldset id="growth">
-        <legend tabindex="-1" data-testid="business-check-question">Where does the extra work show up?</legend>
+        <legend tabindex="-1" data-testid="business-check-question">Where do you see the extra work?</legend>
         <div class="choices">
           <check-choice data-bascik-prop-group="growth" data-bascik-prop-value="reentry"
             data-bascik-prop-title="We keep doing the same work twice."
@@ -56,7 +55,7 @@ Two-question, branching business conversation with readable no-script outcomes.
             data-bascik-prop-text="Revenue is visible. The effort and costs behind it aren’t." />
           <check-choice data-bascik-prop-group="visibility" data-bascik-prop-value="status"
             data-bascik-prop-title="What’s happening right now."
-            data-bascik-prop-text="An honest status update means checking several places and asking around." />
+            data-bascik-prop-text="An honest status update means checking several places and asking several people." />
         </div>
       </fieldset>
     </div>
@@ -87,14 +86,14 @@ Two-question, branching business conversation with readable no-script outcomes.
         data-bascik-prop-action="Choose one recent job. Compare its revenue with the recorded delivery effort and costs. Note what you can’t reliably measure yet."
         data-bascik-prop-help="We can examine the available operational and financial data, identify gaps, and explore reporting that supports better decisions without false precision." />
       <check-result data-bascik-prop-key="status" data-bascik-prop-label="When every update needs detective work"
-        data-bascik-prop-title="Agree what an honest status looks like."
+        data-bascik-prop-title="Agree on one definition of current status."
         data-bascik-prop-text="Different tools and people may each hold part of the picture. A new dashboard won’t help if its underlying updates aren’t reliable."
         data-bascik-prop-action="Choose one recurring status question. Agree what the answer means, where it comes from, and who keeps it current."
         data-bascik-prop-help="We can trace the information flow and assess how connected systems or clearer reporting could make exceptions easier to spot." />
     </div>
     <div class="controls" id="controls" hidden>
       <button class="back" id="back" type="button" data-testid="business-check-back">Back</button>
-      <button class="back" id="restart" type="button" data-testid="business-check-restart">Start over</button>
+      <button class="back" id="restart" type="button" data-testid="business-check-restart">Start again</button>
     </div>
   </form>
   <p class="note" id="note">These are starting points to explore, not a diagnosis. Your answers stay on this page and aren’t sent or saved.</p>

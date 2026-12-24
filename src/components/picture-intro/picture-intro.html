@@ -1,0 +1,17 @@
+<!-- @bascik
+Page title and introduction beside a picture, on the dark band. The slot holds a byline, links, or a button.
+@prop title - Main page heading.
+@prop text - One or two sentences under it.
+@prop image - Large picture URL.
+@prop images - Responsive picture sources.
+@prop alt - What the picture shows.
+-->
+<header class="intro" data-testid="picture-intro">
+  <div class="copy">
+    <h1 data-bascik-prop-title></h1>
+    <p class="text" data-bascik-prop-text></p>
+    <div class="actions"><div data-bascik-slot></div></div>
+  </div>
+  <img class="picture" data-bascik-attr-src="image" data-bascik-attr-srcset="images" data-bascik-attr-alt="alt" width="1600" height="1000"
+    fetchpriority="high" decoding="async" sizes="(min-width: 1360px) 660px, (min-width: 900px) 50vw, 100vw">
+</header>

@@ -36,7 +36,7 @@ test("every page has complete, unique metadata and a distinct, decodable social 
     descriptions.add(description!);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator('meta[name="viewport"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f8f8f3");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#12100f");
     await expect(page.locator('meta[name="twitter:site"]')).toHaveCount(0);
     await expect(page.locator("title")).toHaveCount(1);
     await expect(page.locator('meta[name="description"]')).toHaveCount(1);
@@ -98,7 +98,7 @@ test("every page has complete, unique metadata and a distinct, decodable social 
       expect(schemas.find((schema) => schema["@type"] === "Article"))
         .toMatchObject({ image, url: canonical });
     }
-    if (path === "/success") {
+    if (["/success", "/404"].includes(path)) {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
       expect(sitemap).not.toContain(`<loc>${canonical}</loc>`);
     } else {

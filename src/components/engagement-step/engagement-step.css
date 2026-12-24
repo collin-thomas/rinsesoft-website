@@ -7,8 +7,9 @@
 
 h3 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 550;
-  letter-spacing: -0.03em;
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
   line-height: 1.2;
   text-wrap: balance;
 }

@@ -1,54 +1,15 @@
 .model {
-  padding: 0 0 var(--space-section);
+  padding-block: 0 var(--space-section);
+  background: linear-gradient(var(--ink) clamp(6rem, 20vw, 17rem), transparent 0);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 .model-title {
-  font-size: 1.1rem;
-  font-weight: 500;
-  padding: 1.5rem 0 2rem;
-}
-
-.terms {
-  padding-top: var(--space-section);
-  border-top: 1px solid var(--border);
-}
-
-.terms h2 {
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 550;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-}
-
-ul {
-  display: grid;
-  gap: 2rem 3rem;
-  margin-top: 2.5rem;
-  list-style: none;
-}
-
-li {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  line-height: 1.75;
-}
-
-strong {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--text-main);
-  font-weight: 600;
-}
-
-@media (min-width: 700px) {
-  ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
 }

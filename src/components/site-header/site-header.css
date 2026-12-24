@@ -1,69 +1,178 @@
-.site-header {
-  padding: 1.15rem 0;
+.header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
+  min-height: 4.5rem;
+  padding-inline: var(--gutter);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
-.site-header nav a {
-  text-decoration: none;
-  font-weight: 550;
-  font-size: 0.8rem;
-  color: var(--text-main);
-  padding: 0.75rem 0;
-}
-
-.site-header nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.65rem, 2.5vw, 2rem);
-}
-
-.site-header nav a:hover,
-.site-header nav a[aria-current="page"] {
-  color: var(--text-main);
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-}
-
-.site-header nav .contact-link {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 0.65rem 0.6rem;
-  border-radius: 3px;
-}
-
-.site-header nav .contact-link:hover,
-.site-header nav .contact-link[aria-current="page"] {
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .site-header nav .contact-link:hover {
-    background: var(--accent-hover);
-  }
+.header :focus-visible {
+  outline-color: var(--on-ink);
 }
 
 .logo {
   display: flex;
+  flex: none;
   align-items: center;
-  text-decoration: none;
+  min-height: 2.75rem;
 }
 
 .logo-image {
-  height: 22px;
-  width: auto;
   display: block;
+  width: 10.5rem;
+  height: auto;
 }
 
-@media (min-width: 900px) {
-  .site-header {
-    padding: 1.5rem 0;
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--on-ink-dim);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--on-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--on-ink);
+  }
+}
+
+.menu-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.7rem;
+  border: 0;
+  background: none;
+  color: var(--on-ink);
+  cursor: pointer;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 1.4rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  position: absolute;
+  left: 0;
+  content: "";
+  transition: translate 0.15s, rotate 0.15s;
+}
+
+.menu-icon::before {
+  translate: 0 -7px;
+}
+
+.menu-icon::after {
+  translate: 0 7px;
+}
+
+@media (max-width: 799px) {
+  .nav {
+    position: fixed;
+    inset: 4.5rem 0 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 0.5rem var(--gutter) 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .nav-link {
+    min-height: 3.75rem;
+    border-bottom: 1px solid var(--ink-border);
+    color: var(--on-ink);
+    font-size: 1.35rem;
+    font-stretch: var(--heading-width);
+  }
+
+  .header:has(.nav:popover-open) .menu-icon {
+    background: transparent;
+  }
+
+  .header:has(.nav:popover-open) .menu-icon::before {
+    background: var(--on-ink);
+    rotate: 45deg;
+    translate: 0 0;
+  }
+
+  .header:has(.nav:popover-open) .menu-icon::after {
+    background: var(--on-ink);
+    rotate: -45deg;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 800px) {
+  .header {
+    min-height: 5.25rem;
   }
 
   .logo-image {
-    height: 23px;
+    width: 13.125rem;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  /* In the bar the nav is not a popover: undo the browser's popover styles. */
+  .nav {
+    position: static;
+    display: flex;
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .nav-link.contact-link {
+    padding-inline: 1.1rem;
+    border: 1px solid var(--on-ink-dim);
+    border-radius: 4px;
+    color: var(--on-ink);
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 800px) and (hover: hover) {
+  .nav-link.contact-link:hover {
+    border-color: var(--on-ink);
+    background: var(--on-ink);
+    color: var(--text-main);
   }
 }
