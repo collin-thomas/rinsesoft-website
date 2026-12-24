@@ -44,26 +44,26 @@ p {
   color: var(--text-dim);
 }
 
-/* The first guide leads the list, wider than the rest. */
+/* The first and last guides each take a full row. */
 @media (min-width: 600px) {
-  .card:first-child {
+  .card:is(:first-child, :last-child) {
     grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 900px) {
-  .card:first-child {
+  .card:is(:first-child, :last-child) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
 
-  .card:first-child h3 {
+  .card:is(:first-child, :last-child) h3 {
     font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
     line-height: 1.15;
   }
 
-  .card:first-child p {
+  .card:is(:first-child, :last-child) p {
     margin-top: 1rem;
     font-size: 1.1rem;
   }

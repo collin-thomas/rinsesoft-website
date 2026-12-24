@@ -296,7 +296,7 @@ ol.guide-steps {
   .knurled {
     background-image:
       linear-gradient(in oklab to bottom, var(--ink), transparent 55%),
-      linear-gradient(in oklab to right, var(--ink) 42%, transparent 115%),
+      linear-gradient(in oklab to right, var(--ink) max(42%, 46rem), transparent 115%),
       image-set(url("/img/scenes/knurl-1400.webp") 1x, url("/img/scenes/knurl-2880.webp") 2x);
     background-position: 100% 50%;
     background-size: cover;

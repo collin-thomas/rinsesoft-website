@@ -340,6 +340,11 @@ def guide(idea):
             with within(0, (i - 2) * -7.6, 0):
                 key(mat="brushed" if i == 0 else "walnut-slab")
         camera((0, 1, .6), 50, 38, 66, 36)
+    elif idea == "names":  # one shape, three finishes
+        for i, mat in enumerate(("walnut-slab", "brushed", DARK)):
+            with within(0, (i - 1) * -8.4, 0):
+                key(mat=mat)
+        camera((0, 1, .4), 50, 38, 52, 36)
     elif idea == "crooked":  # the parts are out of line, so the walnut waits
         bar(-60, -1, "r")
         with within(1.5, 2.2, -11):

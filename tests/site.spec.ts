@@ -9,7 +9,7 @@ declare global {
 const paths = [
   "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
   "/resources", "/privacy", "/success", "/404",
-  ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "capture-business-knowledge",
+  ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "outsourcing-renamed", "capture-business-knowledge",
     "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`),
 ];
 
@@ -359,7 +359,7 @@ test("an unknown address answers with the 404 page", async ({ page }) => {
 test("every guide on the resources page has its own picture", async ({ page }) => {
   await page.goto("/resources");
   const pictures = await page.getByTestId("resource-card").locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
-  expect(new Set(pictures).size).toBe(7);
+  expect(new Set(pictures).size).toBe(8);
 });
 
 test("how we work shows four stages and the terms", async ({ page }) => {
