@@ -462,6 +462,15 @@ def guide(idea):
     elif idea == "fifth":
         stacks()
         camera((0, 3, 1), 14, 24, 58, 30)
+    elif idea == "portion":  # a few pieces set out from the many behind them
+        for i in range(-7, 8):
+            for j in range(4):
+                for k in range(5 + (i * 7 + j * 5) % 4):
+                    box(i * 3.1, k * 2.05, -11 - j * 3.1, 2, 2, 2, ALU)
+        box(0, 0, 2, 13, .7, 8.6, "walnut-base")
+        for i in range(6):
+            box((i % 3 - 1) * 3.9, .7, 2 + (i // 3 - .5) * 3.9, 2, 2, 2, ALU)
+        camera((0, 3, -1), 24, 24, 56, 32)
     else:
         raise SystemExit(f"unknown guide: {idea}")
 

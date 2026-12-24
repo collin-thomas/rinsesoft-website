@@ -48,7 +48,7 @@ test("resource links work without JavaScript", async ({ browser }) => {
     await page.goto("http://127.0.0.1:8081/");
     await page.getByTestId("site-header-resources").click();
     await expect(page).toHaveURL(/\/resources$/);
-    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(9);
+    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(10);
     await page.getByTestId("resource-card-link").filter({ hasText: "technology roadmap" }).click();
     await expect(page.getByTestId("roadmap-article-brief")).toBeVisible();
     await page.getByTestId("article-byline-resources").click();
@@ -76,6 +76,7 @@ test("resources are discoverable and article metadata matches visible content", 
     "/resources/outsourced-engineering",
     "/resources/outsourcing-renamed",
     "/resources/bring-in-an-acquired-company",
+    "/resources/why-people-avoid-software",
   ];
   for (const path of ["/resources", ...articlePaths]) {
     await page.goto(path);
