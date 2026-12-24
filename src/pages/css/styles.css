@@ -43,7 +43,9 @@
   box-sizing: border-box;
 }
 
+/* Below a short page, a tall screen shows the footer's color. */
 html {
+  background: var(--ink);
   scroll-behavior: smooth;
 }
 
@@ -189,38 +191,10 @@ a {
   padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
 }
 
-.resource-article-header {
-  margin-bottom: 2.5rem;
-}
-
-.resource-article-header > a {
-  margin-bottom: 2rem;
-}
-
-.resource-article-header h1 {
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-weight: var(--heading-weight);
-  font-stretch: var(--heading-width);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.resource-article-byline {
-  margin-top: 1.5rem;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-}
-
 .resource-article-note {
   margin-bottom: 1.5rem;
   color: var(--text-dim);
   font-size: 0.9rem;
-}
-
-.resource-article-lead {
-  margin-top: 2rem;
-  font-size: 1.2rem;
-  line-height: 1.8;
 }
 
 .resource-article-prose {

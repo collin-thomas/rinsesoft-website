@@ -22,6 +22,7 @@ true dovetail; its shape is `TAILS` in `scenes.py`.
 | `hero`, `hero-tall` | Homepage hero, and the social cards |
 | `fifth` | AI section: one stack in five has fallen |
 | `stage0` to `stage3` | How we work; `stage1` is also on the homepage |
+| `guide-*` | One idea per guide: its header and its card on Resources; `guide-gap` is also the 404 page, and `guide-seam` is About |
 | `knurl` | Behind interior page headings |
 | `joint` | Services: the walnut part above its sockets |
 | `leather` | Closing call to action |

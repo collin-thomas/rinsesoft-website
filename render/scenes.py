@@ -245,22 +245,42 @@ def evening():
     floor(False, material("ground", 0, .55, (.0026, .0024, .0023))[0])
 
 
+def bench():
+    """Black leather under three soft lights: how every assembly is shown."""
+    roll(-60, 0, 160, .1, "leather")
+    sky(.30, .05)
+    softbox((-16, 20, 4), (0, 1, 0), 9, 9, 2300, (1, .97, .93))
+    softbox((18, 9, 20), (3, 1, 0), 16, 6, 2200, (.95, .97, 1))
+    softbox((-8, 16, -22), (0, 2, 0), 26, 6, 1500, (.95, .97, 1))
+
+
 # One end of the walnut part, (x, z): two dovetail tails that widen toward their ends at a 1:6 slope, so the
 # joint can't pull apart. The grain runs along the part, through the tails.
 TAILS = [(2.4, -3), (2.4, -2.2), (4.5, -2.55), (4.5, -.35), (2.4, -.7), (2.4, .7), (4.5, .35), (4.5, 2.55), (2.4, 2.2), (2.4, 3)]
 
 
+def bar(left, right, sockets="", mat="brushed", h=2.4):
+    """An aluminium part from left to right. "l" and "r" in sockets: that end is cut to take a walnut tail."""
+    gap = .02
+    near = [(left + x + gap, z) for x, z in TAILS] if "l" in sockets else [(left, -3), (left, 3)]
+    far = [(right - x - gap, z) for x, z in reversed(TAILS)] if "r" in sockets else [(right, 3), (right, -3)]
+    prism(near + far, 0, h, mat)
+
+
+def key(x=0, lift=0, mat="walnut-slab"):
+    """The walnut part, a tail at each end, seated at x or held above it."""
+    prism([(x - t + .02, z) for t, z in TAILS] + [(x + t - .02, z) for t, z in reversed(TAILS)], lift, 2.42, mat)
+
+
 def assembly(stage):
     """Aluminium parts and the walnut made to fit between them. 0: apart. 1: one fitted. 2: all joined. 3: extended."""
     seats = (-32, -16, 0, 16, 32) if stage == 3 else (-8, 8)
-    end, gap = seats[-1] + (40 if stage == 3 else 11), .02
+    end = seats[-1] + (40 if stage == 3 else 11)
     edges = [-end, *seats, end]
     for left, right in zip(edges, edges[1:]):
-        near = [(left, -3), (left, 3)] if left == -end else [(left + x + gap, z) for x, z in TAILS]
-        far = [(right, 3), (right, -3)] if right == end else [(right - x - gap, z) for x, z in reversed(TAILS)]
-        prism(near + far, 0, 2.4, "brushed")
+        bar(left, right, ("" if left == -end else "l") + ("" if right == end else "r"))
     for seat in seats if stage >= 2 else seats[:stage]:
-        prism([(seat - x + gap, z) for x, z in TAILS] + [(seat + x - gap, z) for x, z in reversed(TAILS)], 0, 2.42, "walnut-slab")
+        key(seat)
 
 
 def knurl(radius, length, across, along, sides):
@@ -279,14 +299,69 @@ def knurl(radius, length, across, along, sides):
     solid(points, faces, "machined")
 
 
+def stacks():
+    """Five stacks of work, one of them wrong."""
+    for i in (0, 1, 2, 4):
+        with within(-10 + i * 5, 0, (i * 37 % 9) - 4):
+            for j in range(4):
+                box(0, j * 1.9, 0, 1.88, 1.88, 1.88, ALU)
+    for x, z, a in ((4.6, -.6, 14), (6.2, 2.2, 52), (3.6, 3.6, -28), (6.4, 5, 9)):
+        with within(x, z, a):
+            box(0, 0, 0, 1.88, 1.88, 1.88, ALU)
+
+
+def guide(idea):
+    if idea == "gap":  # the part that is missing
+        bar(-60, 0, "r")
+        bar(0, 60, "l")
+        camera((0, 1, 0), 30, 38, 40, 36)
+    elif idea == "beam":  # an outside part, joined to yours
+        notch = [(z, 2.4 - x) for x, z in TAILS]
+        prism([(-60, 0), (-60, -7), (60, -7), (60, 0), *reversed(notch)], 0, 2.4, "brushed")
+        prism([*notch, (3, 60), (-3, 60)], 0, 2.42, "walnut-beam")
+        camera((0, 1, 1), 34, 40, 46, 36)
+    elif idea == "steps":  # one seated, the next ones in order
+        bar(-70, -13, "r")
+        bar(-13, 0, "lr")
+        bar(0, 13, "lr")
+        bar(13, 70, "l")
+        for x, lift in ((-13, 0), (0, 3.6), (13, 7.2)):
+            key(x, lift)
+        camera((0, 3, 0), 26, 32, 66, 36)
+    elif idea == "hub":  # everything meets at one part
+        half = [(x + 1.2, z) for x, z in TAILS]
+        prism(half + [(-z, x) for x, z in half] + [(-x, -z) for x, z in half] + [(z, -x) for x, z in half], 0, 2.5, DARK)
+        for turn in (0, 90, 180, 270):
+            with within(0, 0, turn):
+                bar(1.22, 60, "l")
+        camera((0, 1, 0), 32, 46, 52, 36)
+    elif idea == "copies":  # one original, and the parts made from it
+        for i in range(5):
+            with within(0, (i - 2) * -7.6, 0):
+                key(mat="brushed" if i == 0 else "walnut-slab")
+        camera((0, 1, .6), 50, 38, 66, 36)
+    elif idea == "crooked":  # the parts are out of line, so the walnut waits
+        bar(-60, -1, "r")
+        with within(1.5, 2.2, -11):
+            bar(0, 60, "l")
+        key(0, 5.5)
+        camera((1, 2.6, 0), 28, 36, 52, 36)
+    elif idea == "seam":  # two materials, one part
+        bar(-60, 0, "r")
+        bar(0, 60, "l")
+        key()
+        camera((3, 2.4, .6), 38, 44, 21, 36)
+    elif idea == "fifth":
+        stacks()
+        camera((0, 3, 1), 14, 24, 58, 30)
+    else:
+        raise SystemExit(f"unknown guide: {idea}")
+
+
 def place_scene():
     if name.startswith("stage"):
         assembly(int(name[-1]))
-        roll(-60, 0, 160, .1, "leather")
-        sky(.30, .05)
-        softbox((-16, 20, 4), (0, 1, 0), 9, 9, 2300, (1, .97, .93))
-        softbox((18, 9, 20), (3, 1, 0), 16, 6, 2200, (.95, .97, 1))
-        softbox((-8, 16, -22), (0, 2, 0), 26, 6, 1500, (.95, .97, 1))
+        bench()
         camera((1.2, .8, 0), 30, 36, 66, 36, blur=2.2, focus=(0, 2, 3))
     elif name == "knurl":  # machined metal, lit low from one side
         knurl(22, 70, .26, .47, 138)
@@ -294,14 +369,8 @@ def place_scene():
         softbox((20, 14, -16), (8, 0, -2), 16, 3, 2600, (1, .97, .93))
         softbox((26, 9, 10), (12, 0, 2), 4, 9, 600, (.95, .97, 1))
         camera((0, 0, 0), 16, 58, 28, 40, blur=2.4, focus=(8, 0, 0))
-    elif name == "fifth":  # five stacks of work, one of them wrong
-        for i in (0, 1, 2, 4):
-            with within(-10 + i * 5, 0, (i * 37 % 9) - 4):
-                for j in range(4):
-                    box(0, j * 1.9, 0, 1.88, 1.88, 1.88, ALU)
-        for x, z, a in ((4.6, -.6, 14), (6.2, 2.2, 52), (3.6, 3.6, -28), (6.4, 5, 9)):
-            with within(x, z, a):
-                box(0, 0, 0, 1.88, 1.88, 1.88, ALU)
+    elif name == "fifth":
+        stacks()
         evening()
         camera((0, 3, 1.2), 14, 14, 74, 21)
     elif name in ("hero", "hero-tall", "joint"):  # a walnut part made to fit: what we build, seated in what is there
@@ -320,6 +389,9 @@ def place_scene():
             camera((0, 1.5, .4), 30, 38, 30, 34, blur=2.2, focus=(0, 3, 2.6))
         else:
             camera((-.2, 3, .4), 30, 32, 40, 40, blur=2.2, focus=(0, 4, 2.6))
+    elif name.startswith("guide-"):  # one idea per guide
+        guide(name.removeprefix("guide-"))
+        bench()
     elif name == "leather":  # a hide, lit low from one side
         roll(-60, 0, 160, .1, "leather")
         sky(.10, .02)
@@ -336,6 +408,7 @@ library = {
     DARK: lambda: aluminium("dark", (.12, .125, .13), .42),
     WOOD: lambda: walnut("walnut"),
     "walnut-slab": lambda: walnut("walnut-slab", (.10, 1, 1), .75, .08),
+    "walnut-beam": lambda: walnut("walnut-beam", (1, .06, 1), .5, .08),
     "brushed": lambda: aluminium("brushed", (.56, .57, .58), .30, (.012, 1, 1), 70, .28, .03),
     "leather": leather,
     "machined": lambda: aluminium("machined", (.62, .62, .63), .24, (1, 1, 1), 60, .01, .004),

@@ -8,8 +8,10 @@ declare global {
 
 const paths = [
   "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
-  "/resources", "/resources/business-problem-roadmap", "/privacy", "/success",
+  "/resources", "/resources/business-problem-roadmap", "/privacy", "/success", "/404",
 ];
+
+const unlisted = ["/success", "/404"];
 
 for (const path of paths) {
   for (const width of [375, 390, 412, 480, 481, 899, 900, 901, 1099, 1100, 1440]) {
@@ -212,7 +214,7 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).toContain(canonical!);
-  expect(await sitemap.text()).not.toContain("/success");
+  expect(await sitemap.text()).not.toMatch(/\/(success|404)\b/);
   for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(await sitemap.text()).toContain(`https://rinsesoft.com${path}`);
   }
@@ -221,7 +223,7 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   const text = await index.text();
   expect(text).toContain("# Rinsesoft");
   expect(text).toContain(canonical!);
-  expect(text).not.toContain("/success");
+  expect(text).not.toMatch(/\/(success|404)\b/);
   for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(text).toContain(`https://rinsesoft.com${path}`);
   }
@@ -275,7 +277,7 @@ test("the site works without JavaScript", async ({ browser }) => {
 test("company pages have unique metadata and navigable primary links", async ({ page }) => {
   const titles = new Set<string>();
   const descriptions = new Set<string>();
-  for (const path of paths.filter((path) => path !== "/success")) {
+  for (const path of paths.filter((path) => !unlisted.includes(path))) {
     await page.goto(path);
     titles.add(await page.title());
     descriptions.add(await page.locator('meta[name="description"]').getAttribute("content") ?? "");
@@ -286,8 +288,8 @@ test("company pages have unique metadata and navigable primary links", async ({ 
       if (path === `/${destination}`) await expect(link).toHaveAttribute("aria-current", "page");
     }
   }
-  expect(titles.size).toBe(paths.length - 1);
-  expect(descriptions.size).toBe(paths.length - 1);
+  expect(titles.size).toBe(paths.length - unlisted.length);
+  expect(descriptions.size).toBe(paths.length - unlisted.length);
   await page.getByTestId("site-header-services").click();
   await expect(page.getByTestId("engagement-step")).toHaveCount(3);
   await page.getByTestId("site-header-about").click();
@@ -304,14 +306,16 @@ test("the homepage asks one question and answers it with four goals", async ({ p
 });
 
 test("no sentence ends in a preposition and no heading is two short sentences", async ({ page }) => {
-  const pages = ["/", "/services", "/how-we-work", "/about", "/contact", "/resources", "/owner-bottlenecks"];
+  const pages = ["/", "/services", "/how-we-work", "/about", "/contact", "/resources", "/owner-bottlenecks", "/404",
+    ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "capture-business-knowledge",
+      "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`)];
   for (const path of pages) {
     await page.goto(path);
     const text = await page.getByTestId("main-content").innerText();
     const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around)[.?!:](?=\s|$)/gi) ?? [];
     expect(endings, path).toEqual([]);
     for (const heading of await page.getByRole("heading").allInnerTexts()) {
-      expect(heading.match(/[.?!](?=\s|$)/g)?.length ?? 0, `${path}: ${heading}`).toBeLessThanOrEqual(1);
+      expect(heading.replace(/^\d\. /, "").match(/[.?!](?=\s|$)/g)?.length ?? 0, `${path}: ${heading}`).toBeLessThanOrEqual(1);
     }
   }
 });
@@ -339,6 +343,20 @@ for (const width of [360, 799, 800, 1440]) {
     await expect(page).toHaveURL(/\/about$/);
   });
 }
+
+test("an unknown address answers with the 404 page", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is missing.");
+  await page.getByTestId("not-found-home").click();
+  await expect(page.getByTestId("home-hero")).toBeVisible();
+});
+
+test("every guide on the resources page has its own picture", async ({ page }) => {
+  await page.goto("/resources");
+  const pictures = await page.getByTestId("resource-card").locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
+  expect(new Set(pictures).size).toBe(7);
+});
 
 test("how we work shows four stages and the terms", async ({ page }) => {
   await page.goto("/how-we-work");

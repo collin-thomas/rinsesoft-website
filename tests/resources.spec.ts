@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 
 for (const width of [375, 528, 1440]) {
-  test(`article links retain their styling and header spacing at ${width}px`, async ({ page }) => {
+  test(`article links retain their styling at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/resources/business-problem-roadmap");
-    const backLink = page.getByTestId("roadmap-article-resources");
+    const backLink = page.getByTestId("article-byline-resources");
     const contactLink = page.getByTestId("roadmap-article-contact");
     for (const link of [backLink, contactLink]) {
       await expect(link).toHaveCSS("display", "inline-block");
@@ -12,11 +12,6 @@ for (const width of [375, 528, 1440]) {
       await expect(link).toHaveCSS("padding-top", "12px");
       await expect(link).toHaveCSS("padding-bottom", "12px");
     }
-    const backBounds = await backLink.boundingBox();
-    const headingBounds = await page.getByRole("heading", { level: 1 }).boundingBox();
-    expect(backBounds).not.toBeNull();
-    expect(headingBounds).not.toBeNull();
-    expect(headingBounds!.y - (backBounds!.y + backBounds!.height)).toBeGreaterThanOrEqual(32);
     await backLink.click();
     await expect(page).toHaveURL(/\/resources$/);
   });
@@ -35,7 +30,7 @@ test("the homepage retains executive positioning and links to a practical roadma
     .filter({ hasText: "technology roadmap" }).click();
   await expect(page).toHaveURL(/\/resources\/business-problem-roadmap$/);
   const article = page.getByTestId("roadmap-article");
-  await expect(article.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "How to turn a business problem into a technology roadmap",
   );
   await expect(article).toContainText("not a client case study or a claim of measured results");
@@ -55,14 +50,14 @@ test("resource links work without JavaScript", async ({ browser }) => {
     await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(7);
     await page.getByTestId("resource-card-link").filter({ hasText: "technology roadmap" }).click();
     await expect(page.getByTestId("roadmap-article-brief")).toBeVisible();
-    await page.getByTestId("roadmap-article-resources").click();
+    await page.getByTestId("article-byline-resources").click();
     await page.getByTestId("resource-card-link").filter({ hasText: "come back to you" }).click();
     await expect(page).toHaveURL(/\/owner-bottlenecks$/);
     await expect(page.getByTestId("bottleneck-checklist")).toBeVisible();
     await page.goto("/resources");
     await page.getByTestId("resource-card-link").filter({ hasText: "trust AI to answer questions" }).click();
     await expect(page).toHaveURL(/\/resources\/trustworthy-ai-assistant$/);
-    await expect(page.getByTestId("ai-assistant-guide")).toContainText("The important question isn’t whether AI can answer.");
+    await expect(page.getByTestId("ai-assistant-guide")).toContainText("whether your business can stand behind what the system says");
     await page.goto("/resources/ai-automation-readiness");
     await expect(page.getByRole("heading", { name: "An illustrative example: handling routine customer updates" })).toHaveCount(1);
   } finally {

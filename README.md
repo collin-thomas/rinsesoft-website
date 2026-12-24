@@ -101,6 +101,7 @@ confirmation page deliberately fails the crawlability audit because it is
 - `/resources/business-problem-roadmap`: founder-authored roadmap guide with an
   illustrative workflow example and a copyable, six-question planning brief.
 - `/success`: non-indexed Netlify form confirmation.
+- `/404`: non-indexed page that Netlify serves for an unknown address.
 
 The founder portrait appears on Home and About, using `src/pages/img/collin-thomas-2026.webp`.
 The below-the-fold homepage portrait is lazy-loaded; About retains its priority image.

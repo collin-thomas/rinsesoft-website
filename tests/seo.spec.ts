@@ -98,7 +98,7 @@ test("every page has complete, unique metadata and a distinct, decodable social 
       expect(schemas.find((schema) => schema["@type"] === "Article"))
         .toMatchObject({ image, url: canonical });
     }
-    if (path === "/success") {
+    if (["/success", "/404"].includes(path)) {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
       expect(sitemap).not.toContain(`<loc>${canonical}</loc>`);
     } else {
