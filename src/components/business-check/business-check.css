@@ -1,5 +1,6 @@
 .check {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--bg-tint);
 }
 
 .intro {
@@ -8,10 +9,11 @@
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 600;
+  font-size: clamp(2.2rem, 1.2rem + 3.4vw, 3.75rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .intro p {

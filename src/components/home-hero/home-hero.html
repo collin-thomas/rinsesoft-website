@@ -1,29 +1,21 @@
 <!-- @bascik
-Homepage primary message and consultation link.
+Homepage primary message and consultation link, over a walnut part dovetailed into aluminium: something made to fit what is already there.
 -->
 <section class="hero" data-testid="home-hero">
+  <picture class="scene">
+    <source media="(min-width: 1100px)" width="2880" height="1215" sizes="max(100vw, 1500px)"
+      srcset="/img/scenes/hero-1700.webp 1700w, /img/scenes/hero-2880.webp 2880w">
+    <img src="/img/scenes/hero-tall-1200.webp" width="1200" height="1200" sizes="100vw"
+      srcset="/img/scenes/hero-tall-480.webp 480w, /img/scenes/hero-tall-800.webp 800w, /img/scenes/hero-tall-1200.webp 1200w"
+      alt="A walnut part joined to two aluminium bars with precise dovetails"
+      class="scene-image" fetchpriority="high">
+  </picture>
   <div class="copy">
-    <span class="eyebrow">Process and technology firm</span>
-    <h1>Stronger margins. <span class="accent-text">A more valuable business.</span></h1>
-    <p>Rinsesoft helps owners and executive teams replace manual, people-dependent operations with systems the company owns. We improve how the work gets done, then build what it needs, as your fractional CTO and outsourced engineering team. The result is revenue that grows faster than headcount.</p>
-    <p class="commitment">From the first business decision to working systems.<br>We don’t stop at a report or a recommendation.</p>
+    <h1>Where do you want to take your business?</h1>
+    <p>Rinsesoft is a process and technology firm for growing companies. We find what is holding you back, then build the systems that get you there.</p>
     <div class="actions">
-      <a href="/contact" class="button" data-testid="home-hero-consultation">Book a 30-minute conversation</a>
-      <a href="/services" class="text-link">Explore our services <span aria-hidden="true">&rarr;</span></a>
+      <a href="/contact" class="button on-dark" data-testid="home-hero-consultation">Book a 30-minute conversation</a>
+      <a href="/how-we-work" class="second text-link on-dark" data-testid="home-hero-how">How we work</a>
     </div>
-    <a href="/business-check" class="starting-point" data-testid="home-hero-business-check">Not sure where to start? <span aria-hidden="true">&rarr;</span></a>
   </div>
-  <aside class="approach" aria-labelledby="approach-title" data-testid="home-hero-approach">
-    <header>
-      <span class="eyebrow label">The Rinsesoft approach</span>
-      <h2 id="approach-title">A clear path to a measurable return.</h2>
-    </header>
-    <ol>
-      <li><strong>Define the outcome</strong><span>Agree on the business result and establish today’s baseline.</span></li>
-      <li><strong>Improve the process</strong><span>Resolve the constraint before investing in technology.</span></li>
-      <li><strong>Build the capability</strong><span>Put working systems in your team’s hands.</span></li>
-      <li><strong>Measure the return</strong><span>Compare results with the baseline. Choose the next investment together.</span></li>
-    </ol>
-    <p class="principle">Your business sets the direction. The technology follows.</p>
-  </aside>
 </section>

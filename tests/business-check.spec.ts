@@ -6,7 +6,7 @@ const branches = [
       { choice: "People need my approval.", result: "Start with decision ownership." },
       { choice: "I’m the one with the answers.", result: "Make one answer easier to find." },
     ] },
-  { priority: "More work. More friction.", question: "Where does the extra work show up?",
+  { priority: "More work. More friction.", question: "Where do you see the extra work?",
     answers: [
       { choice: "We keep doing the same work twice.", result: "Trace the duplicate work." },
       { choice: "Work gets stuck between people.", result: "Look at the gap between tasks." },
@@ -93,8 +93,8 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
 }
 
 test("back, changed answers, restart, and page restoration keep the right branch", async ({ page }) => {
-  await page.goto("/");
-  await page.getByTestId("home-hero-business-check").click();
+  await page.goto("/owner-bottlenecks");
+  await page.getByTestId("owner-bottlenecks-business-check").click();
   await expect(page).toHaveURL(/\/business-check$/);
   await page.getByRole("radio", { name: /Everything comes back/ }).check();
   await page.getByRole("radio", { name: /People need my approval/ }).check();

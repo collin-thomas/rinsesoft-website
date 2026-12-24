@@ -1,0 +1,32 @@
+.stage {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p {
+  margin-top: 1rem;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}

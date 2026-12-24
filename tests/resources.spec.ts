@@ -13,10 +13,10 @@ for (const width of [375, 528, 1440]) {
       await expect(link).toHaveCSS("padding-bottom", "12px");
     }
     const backBounds = await backLink.boundingBox();
-    const eyebrowBounds = await page.getByText("Technology strategy for business owners").boundingBox();
+    const headingBounds = await page.getByRole("heading", { level: 1 }).boundingBox();
     expect(backBounds).not.toBeNull();
-    expect(eyebrowBounds).not.toBeNull();
-    expect(eyebrowBounds!.y - (backBounds!.y + backBounds!.height)).toBeGreaterThanOrEqual(32);
+    expect(headingBounds).not.toBeNull();
+    expect(headingBounds!.y - (backBounds!.y + backBounds!.height)).toBeGreaterThanOrEqual(32);
     await backLink.click();
     await expect(page).toHaveURL(/\/resources$/);
   });
@@ -25,20 +25,12 @@ for (const width of [375, 528, 1440]) {
 test("the homepage retains executive positioning and links to a practical roadmap", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("home-hero")).toContainText(
-    "Stronger margins. A more valuable business.",
+    "Where do you want to take your business?",
   );
-  await expect(page.getByTestId("home-hero")).toContainText(
-    "owners and executive teams",
-  );
-  await expect(page.getByTestId("home-hero")).toContainText(
-    "We improve how the work gets done",
-  );
-  await expect(page.getByTestId("home-hero")).toContainText(
-    "We don’t stop at a report or a recommendation.",
-  );
-  await expect(page.getByTestId("home-hero").getByRole("link", { name: /Explore our services/ }))
-    .toHaveAttribute("href", "/services");
+  await expect(page.getByTestId("home-hero")).toContainText("process and technology firm for growing companies");
+  await expect(page.getByTestId("home-hero-how")).toHaveAttribute("href", "/how-we-work");
   await expect(page).toHaveTitle("Process and Technology Firm for Growing Companies | Rinsesoft");
+  await page.goto("/resources");
   await page.getByTestId("resources-list").getByTestId("resource-card-link")
     .filter({ hasText: "technology roadmap" }).click();
   await expect(page).toHaveURL(/\/resources\/business-problem-roadmap$/);
@@ -58,9 +50,9 @@ test("resource links work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   try {
     await page.goto("http://127.0.0.1:8081/");
-    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(7);
     await page.getByTestId("site-header-resources").click();
     await expect(page).toHaveURL(/\/resources$/);
+    await expect(page.getByTestId("resources-list").getByTestId("resource-card")).toHaveCount(7);
     await page.getByTestId("resource-card-link").filter({ hasText: "technology roadmap" }).click();
     await expect(page.getByTestId("roadmap-article-brief")).toBeVisible();
     await page.getByTestId("roadmap-article-resources").click();

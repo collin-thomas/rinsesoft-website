@@ -24,8 +24,8 @@ npm run build
 ```
 
 The build generates a unique 1200x630 JPEG social card for every page at
-`dist/img/og/`, using that page's visible H1 headline and meta description, the original
-logo, and the self-hosted Inter font. Install the renderer once locally with
+`dist/img/og/`, using that page's visible H1 headline and meta description, the white
+logo, the rendered joinery, and the self-hosted Archivo font. Install the renderer once locally with
 `npx playwright install chromium`; Netlify installs it before building.
 Cards use `.jpg` URLs, JPEG quality 85, and matching `image/jpeg` metadata,
 following the format used by the original social image and Bascik's docs.
@@ -34,8 +34,8 @@ non-indexed confirmation page. No browser or extra script is shipped to visitors
 Open Graph and Twitter metadata share each page's card and descriptive image alt
 text. The homepage also declares the Rinsesoft `WebSite` identity in JSON-LD;
 resource articles reference their page-specific image in Article structured data.
-The shared head declares `og:locale=en_US` and a theme color matching the off-white
-background. `twitter:site` is intentionally omitted because there is no brand
+The shared head declares `og:locale=en_US` and a theme color matching the dark
+header. `twitter:site` is intentionally omitted because there is no brand
 X/Twitter account; Twitter card previews still work without it.
 Netlify serves generated `/img/og/*` cards with `max-age=0, must-revalidate`
 because these stable URLs change when page copy or card styling changes. Other
@@ -52,10 +52,10 @@ published from the correct location.
 
 ## Performance and validation
 
-The small global stylesheet is inlined by Bascik. Inter is self-hosted as a
+The small global stylesheet is inlined by Bascik. Archivo is self-hosted as a
 preloaded Latin variable WOFF2 font, with its license in `src/pages/fonts/`.
 It uses `font-display: optional` to prevent a late font download from reflowing
-already-visible text. Fast or cached loads use Inter; slow loads retain the
+already-visible text. Fast or cached loads use Archivo; slow loads retain the
 system fallback for that visit rather than causing layout shift.
 Logo images reserve their dimensions; footer images are lazy-loaded. The build
 also generates `llms.txt` from indexable pages. Company profile links and
@@ -82,31 +82,32 @@ section geometry after the download completes. The Netlify form is never
 submitted by tests.
 
 For Lighthouse, serve the production build with `npx bascik --server` and audit
-`/`, `/services`, `/about`, `/contact`, and `/success` in mobile and desktop modes. The
+`/`, `/services`, `/how-we-work`, `/about`, `/contact`, and `/success` in mobile and desktop modes. The
 confirmation page deliberately fails the crawlability audit because it is
 `noindex`; do not remove this protection to inflate its SEO score.
 
 ## Pages and content
 
-- `/`: positioning, business outcomes, and founder-led delivery overview.
-- `/services`: discovery, architecture and implementation, and optional senior technology leadership, including fractional CTO support.
+- `/`: positioning, the goals owners bring, the stance on AI, the first step, industries, and the founder.
+- `/services`: process improvement, systems and software engineering, and fractional CTO support.
+- `/how-we-work`: the four stages of an engagement and the terms that hold in every one.
 - `/about`: principal biography, industry background, and specialist delivery model.
 - `/contact`: discovery inquiry form and direct email contact.
 - `/owner-bottlenecks`: ungated, problem-led guide for owners whose daily work
   keeps coming back to them, with a workflow exercise and contextual inquiry form.
 - `/business-check`: interactive two-question walkthrough with three entry paths,
   six practical starting points, and a persistent external scheduling link.
-- `/resources`: ungated guide hub, also linked from shared navigation and the homepage.
+- `/resources`: ungated guide hub, linked from the shared navigation.
 - `/resources/business-problem-roadmap`: founder-authored roadmap guide with an
   illustrative workflow example and a copyable, six-question planning brief.
 - `/success`: non-indexed Netlify form confirmation.
 
 The founder portrait appears on Home and About, using `src/pages/img/collin-thomas-2026.webp`.
 The below-the-fold homepage portrait is lazy-loaded; About retains its priority image.
-Responsive WebP candidates for that portrait use width descriptors; its `sizes` value
-matches the 250px homepage cap and the About page's two-column layout. The source copy
+Responsive WebP candidates for that portrait use width descriptors, and its `sizes` value
+follows the layout on each page. The source copy
 is kept in `image-originals/`; regenerate candidate WebPs from it when the portrait or
-its display sizes change. Header and footer logos already use WebP density `srcset`s.
+its display sizes change. Header and footer logos are SVG.
 The Open Graph previews use JPEG; platform icons use PNG, SVG, and ICO.
 The `apple-touch-icon` is a square, opaque 180x180 PNG; Apple's Messages
 previews (TN3156) expect square icons, and the previous 5000x2761 insignia PNG
@@ -117,8 +118,8 @@ Netlify POST form with a `/success` redirect and works without JavaScript.
 General discovery CTAs open the inquiry page, not an external calendar. Previous
 homepage `#contact` links land on the contact call to action.
 
-The first problem-led funnel starts at the homepage's "Why does everything still
-come back to you?" link, or at `/owner-bottlenecks` shared directly in outreach.
+The first problem-led funnel starts at the homepage's "Everything still comes back to you."
+line, or at `/owner-bottlenecks` shared directly in outreach.
 Its invitation jumps to the on-page conversation form; no email is required to
 read the guide. It reuses the native contact form and booking link, with an
 `entry-point` field of `owner-bottlenecks` (or `general` on `/contact`) so form
@@ -126,10 +127,9 @@ inquiries retain their context. The calendar remains an external booking service
 the hidden field tracks form inquiries, not calendar bookings.
 The new page is included automatically in the sitemap and generated `llms.txt`.
 
-The homepage leads with stronger operations and capacity for growth, supported by
-process improvement, business-first technology leadership, and hands-on implementation
-rather than recommendations alone. Fractional CTO support is an optional role, not
-an assumption that a client already has a technology department. Copy should address founders and executives at
+The homepage leads with the result for the business, then says the owner sets the
+direction. Fractional CTO support is an optional role, not an assumption that a client
+already has a technology department. AI is presented as one tool, used where it helps. Copy should address founders and executives at
 established businesses with $10M-$100M+ annual revenue and 50-200+ employees,
 using credible, executive-level language rather than small-business coaching.
 The current-state to desired-outcome framing belongs in supporting resources,
@@ -141,40 +141,33 @@ website-type previews. No private client material is published.
 
 ### Visual and editorial direction
 
-The shared design uses off-white backgrounds, white cards, and dark text.
-Rinsesoft's original outlined logos are unchanged. Lime (`#ccff00`) is used
-sparingly for the "Let's talk" link and hover accents, not headings or body text.
-Typography, spacing, and subtle light panels provide the visual hierarchy.
-Faint connected-node linework, a low-opacity lime wash, small service-card glyphs,
-and soft panel shadows add depth without changing the content layout. The hero
-wash is painted on the full-width page body, not a text-width component, and
-fades naturally into the off-white background on all routes. The hero
-linework draws once over four seconds, then stops; reduced-motion preferences
-disable all animation and retain the complete static decoration. Decorative
-linework is top-aligned within the hero so its upper rail stays at least 24px
-above the approach card at desktop breakpoints, rather than drifting with height.
-Decorative
-SVGs are hidden from assistive technology, the background cannot intercept clicks,
-and no animation library or external asset is loaded.
-Color and contrast tokens live in `src/pages/css/styles.css`; component styles
-reference them so forms, articles, and the business-check flow stay consistent.
-The existing logo assets retain their original colors without recoloring filters.
+The feel is weight, precision, and good materials. It comes through in finish, light, and
+restraint: no pictures of knobs, stitching, car parts, or buildings. The rules:
 
-The homepage explains the engagement in four steps: understand the business,
-improve the process, build and prove it, then measure and expand. Service copy
+- Pictures show joinery: walnut parts made to fit aluminium ones. Walnut is what we build.
+  The joints are real dovetails, with tails that widen toward their ends (1:6) and the grain
+  running along the part, so an owner who knows woodwork finds nothing wrong.
+- Knurling is machined metal in low light behind interior page headings (`.knurled`), never a trim.
+- One sentence per heading, saying one thing. No sentence ends in a preposition.
+- The logo is white on dark. There is no lime and no other accent color.
+- One typeface, Archivo, set wide for headings and at normal width for text.
+- Every picture is our own render (see `render/README.md`): no stock photos or icons.
+- Tokens live in `src/pages/css/styles.css`. `--gutter` caps content at 80rem while band
+  colors run edge to edge, so pages hold from 360px to very wide screens.
+
+The four stages of an engagement live on `/how-we-work`. Service copy
 follows the same discipline: establish a baseline, agree scope, put working
 systems in the team's hands, and choose subsequent investments together.
 Client proposals inform the voice and methodology only. Names, internal metrics,
 commercial terms, and proposed results are not published as marketing proof.
 
 To add another guide, create its page under `src/pages/resources/`, give it unique
-metadata, and add a `resource-card` to `resources-list`. The shared list appears on
-both the homepage and the hub. Add the route to the browser test matrix as well.
+metadata, and add a `resource-card` to `resources-list`. The list appears on
+the hub. Add the route to the browser test matrix as well.
 The sitemap and `llms.txt` include indexable pages automatically. These are
 discoverability foundations, not guarantees of search ranking or AI recommendations.
 
-The alternative interactive funnel is linked from the homepage's "Not sure where
-to start?" link and the owner bottleneck guide. Visitors choose owner dependency,
+The alternative interactive funnel is linked from the owner bottleneck guide. Visitors choose owner dependency,
 growth friction, or unclear numbers, then answer a branch-specific follow-up.
 Only their matching starting point is shown. Back and Start over let them explore
 other paths. Answers stay in page memory: no submission, browser storage, or lead

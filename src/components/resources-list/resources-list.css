@@ -1,24 +1,15 @@
 .resources {
-  border-top: 1px solid var(--border);
+  padding-block: clamp(2rem, 5vw, 4rem) var(--space-section);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .guides {
   display: grid;
-  gap: 0;
-  margin-top: 2.5rem;
-}
-
-@media (min-width: 900px) {
-  .guides {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .guides > * {
-    grid-column: span 2;
-  }
-
-  .guides > :nth-child(-n + 2),
-  .guides > :nth-last-child(-n + 2) {
-    grid-column: span 3;
-  }
 }

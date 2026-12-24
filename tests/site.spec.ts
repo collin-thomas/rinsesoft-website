@@ -7,16 +7,16 @@ declare global {
 }
 
 const paths = [
-  "/", "/services", "/about", "/contact", "/owner-bottlenecks", "/business-check",
+  "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
   "/resources", "/resources/business-problem-roadmap", "/privacy", "/success",
 ];
 
 for (const path of paths) {
-  for (const width of [375, 390, 412, 480, 481, 899, 900, 901, 1440]) {
+  for (const width of [375, 390, 412, 480, 481, 899, 900, 901, 1099, 1100, 1440]) {
     test(`${path} stays stable when the font arrives late at ${width}px`, async ({ page }) => {
       let releaseFont: (() => void) | undefined;
       const fontGate = new Promise<void>((resolve) => { releaseFont = resolve; });
-      await page.route("**/fonts/inter-latin-variable.woff2", async (route) => {
+      await page.route("**/fonts/archivo-latin-variable.woff2", async (route) => {
         await fontGate;
         await route.continue();
       });
@@ -65,7 +65,7 @@ for (const path of paths) {
 }
 
 for (const path of paths) {
-  for (const width of [375, 480, 481, 899, 900, 901, 1440]) {
+  for (const width of [360, 375, 639, 640, 799, 800, 899, 900, 901, 1099, 1100, 1440, 1920, 3840, 5120]) {
     test(`${path} renders without overflow or external assets at ${width}px`, async ({ page }) => {
       const errors: string[] = [];
       const external: string[] = [];
@@ -97,11 +97,6 @@ for (const path of paths) {
       expect(await page.locator("img").evaluateAll(
         (images) => images.every((image) => image.hasAttribute("width") && image.hasAttribute("height")),
       )).toBe(true);
-      const logo = await page.getByTestId("site-header").locator("img").evaluate((image) => {
-        if (!(image instanceof HTMLImageElement)) throw new Error("The site logo must be an image.");
-        return image.currentSrc;
-      });
-      expect(logo).toContain(width <= 480 ? "rinsesoft-insignia-" : "rinsesoft-logo-no-rs-");
       expect(external).toEqual([]);
       expect(errors).toEqual([]);
     });
@@ -148,7 +143,7 @@ test("discovery navigation and native form validation work", async ({ page }) =>
 
 test("owner bottleneck funnel preserves context in a valid native inquiry", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("problem-section-owner-bottlenecks").click();
+  await page.getByTestId("recognition-list-owner-bottlenecks").click();
   await expect(page).toHaveURL(/\/owner-bottlenecks$/);
   await expect(page.getByRole("heading", { level: 1 }))
     .toHaveText("Why does everything still come back to you?");
@@ -208,18 +203,17 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
     await expect(link).toHaveAttribute("aria-label", /GitHub|LinkedIn|YouTube/);
     await expect(link.locator("svg")).toHaveAttribute("aria-hidden", "true");
     await expect(link).toHaveText("");
-    await expect(link).toHaveCSS("color", "rgb(86, 97, 89)");
+    await expect(link).toHaveCSS("color", "rgb(201, 196, 189)");
   }
   const youtubeLink = page.getByTestId("site-footer-social").getByRole("link", { name: "YouTube" });
   await youtubeLink.hover();
-  await expect(youtubeLink.locator("svg")).toHaveCSS("fill", "rgb(224, 255, 102)");
-  // The circle highlight restored on hover: --text-main behind the icon.
-  await expect(youtubeLink).toHaveCSS("background-color", "rgb(32, 45, 39)");
+  await expect(youtubeLink.locator("svg")).toHaveCSS("fill", "rgb(23, 21, 19)");
+  await expect(youtubeLink).toHaveCSS("background-color", "rgb(255, 255, 255)");
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).toContain(canonical!);
   expect(await sitemap.text()).not.toContain("/success");
-  for (const path of ["/services", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
+  for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(await sitemap.text()).toContain(`https://rinsesoft.com${path}`);
   }
   const index = await request.get("/llms.txt");
@@ -228,10 +222,10 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   expect(text).toContain("# Rinsesoft");
   expect(text).toContain(canonical!);
   expect(text).not.toContain("/success");
-  for (const path of ["/services", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
+  for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(text).toContain(`https://rinsesoft.com${path}`);
   }
-  for (const asset of ["/fonts/inter-latin-variable.woff2", "/img/rinsesoft-insignia-60.webp"]) {
+  for (const asset of ["/fonts/archivo-latin-variable.woff2", "/img/rinsesoft-logo-white.svg", "/img/scenes/hero-tall-480.webp"]) {
     const response = await request.get(asset);
     expect(response.ok()).toBe(true);
     expect(response.headers()["cache-control"]).toBe("public, max-age=2592000");
@@ -258,7 +252,7 @@ test("the site works without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:8081/");
   await expect(page.getByTestId("home-hero")).toBeVisible();
-  await page.getByTestId("problem-section-owner-bottlenecks").click();
+  await page.getByTestId("recognition-list-owner-bottlenecks").click();
   await expect(page.getByTestId("bottleneck-checklist").getByRole("listitem")).toHaveCount(4);
   await page.getByTestId("owner-bottlenecks-talk").click();
   await expect(page.getByTestId("contact-section")).toBeInViewport();
@@ -286,7 +280,7 @@ test("company pages have unique metadata and navigable primary links", async ({ 
     titles.add(await page.title());
     descriptions.add(await page.locator('meta[name="description"]').getAttribute("content") ?? "");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://rinsesoft.com${path}`);
-    for (const destination of ["services", "about", "contact"]) {
+    for (const destination of ["services", "how-we-work", "about", "contact"]) {
       const link = page.getByTestId(`site-header-${destination}`);
       await expect(link).toHaveAttribute("href", `/${destination}`);
       if (path === `/${destination}`) await expect(link).toHaveAttribute("aria-current", "page");
@@ -303,73 +297,68 @@ test("company pages have unique metadata and navigable primary links", async ({ 
   await expect(page.getByTestId("contact-form")).toBeVisible();
 });
 
-test("the homepage explains delivery and lazily loads the shared founder portrait", async ({ page, request }) => {
+test("the homepage asks one question and answers it with four goals", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("home-hero-approach").getByRole("listitem")).toHaveCount(4);
-  await expect(page.getByTestId("founder-preview").getByRole("img")).toHaveAttribute("loading", "lazy");
-  await expect(page.getByTestId("home-hero-consultation")).toBeVisible();
-  await page.goto("/about");
-  await expect(page.getByTestId("founder-profile").getByRole("img")).toBeVisible();
-  await expect(page.getByTestId("founder-profile").getByRole("img")).toHaveAttribute("fetchpriority", "high");
-  const portrait = await request.get("/img/collin-thomas-2026.webp");
-  expect(portrait.ok()).toBe(true);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where do you want to take your business?");
+  await expect(page.getByTestId("goal-list-item")).toHaveCount(4);
 });
 
-test("the homepage connects expertise and process improvement to business capacity", async ({ page }) => {
+test("no sentence ends in a preposition and no heading is two short sentences", async ({ page }) => {
+  const pages = ["/", "/services", "/how-we-work", "/about", "/contact", "/resources", "/owner-bottlenecks"];
+  for (const path of pages) {
+    await page.goto(path);
+    const text = await page.getByTestId("main-content").innerText();
+    const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around)[.?!:](?=\s|$)/gi) ?? [];
+    expect(endings, path).toEqual([]);
+    for (const heading of await page.getByRole("heading").allInnerTexts()) {
+      expect(heading.match(/[.?!](?=\s|$)/g)?.length ?? 0, `${path}: ${heading}`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+for (const width of [360, 799, 800, 1440]) {
+  test(`the header keeps one row, with a menu on phones, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const button = page.getByTestId("site-header-menu-button");
+    const about = page.getByTestId("site-header-about");
+    const header = await page.getByTestId("site-header").boundingBox();
+    expect(header!.height).toBeLessThanOrEqual(90);
+    if (width >= 800) {
+      await expect(button).toBeHidden();
+      await expect(about).toBeVisible();
+      return;
+    }
+    await expect(about).toBeHidden();
+    await button.click();
+    await expect(about).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(about).toBeHidden();
+    await button.click();
+    await about.click();
+    await expect(page).toHaveURL(/\/about$/);
+  });
+}
+
+test("how we work shows four stages and the terms", async ({ page }) => {
+  await page.goto("/how-we-work");
+  await expect(page.getByTestId("work-stage")).toHaveCount(4);
+  await expect(page.getByTestId("engagement-terms").getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByTestId("engagement-terms")).toContainText("You own what we build.");
+});
+
+test("the homepage loads only its hero picture eagerly, and no lime is left on it", async ({ page }) => {
   await page.goto("/");
-  const section = page.getByTestId("problem-section");
-  await expect(section.getByTestId("owner-situation")).toHaveCount(2);
-  await expect(section.getByRole("heading", { name: /the business needs engineering/ })).toBeVisible();
-  await expect(page.getByTestId("problem-section-engineering-stage")).toHaveAttribute("href", "/resources/when-to-add-engineering");
-  await expect(section.getByRole("heading", { name: /Your expertise built the business/ })).toBeVisible();
-  await expect(section).toContainText("processes and systems the whole company can use");
-  await expect(page.getByTestId("home-hero-approach")).toContainText(
-    "Resolve the constraint before investing in technology",
-  );
-  await expect(page.getByTestId("home-hero-approach")).toContainText("Compare results with the baseline");
+  await expect(page.locator("main img:not([loading=lazy])")).toHaveCount(1);
+  await expect(page.getByTestId("founder-preview-about")).toHaveAttribute("href", "/about");
+  const lime = await page.evaluate(() => [...document.querySelectorAll("*")].filter((element) => {
+    const { color, backgroundColor, borderTopColor } = getComputedStyle(element);
+    return [color, backgroundColor, borderTopColor].some((value) => /rgb\((204|212|224), 255, /.test(value));
+  }).length);
+  expect(lime).toBe(0);
 });
 
 for (const width of [390, 970, 1440]) {
-  test(`business constraint is side-by-side on desktop and heading-first on mobile at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const situations = await page.getByTestId("owner-situation").all();
-    expect(situations).toHaveLength(2);
-    for (const section of situations) {
-      const heading = await section.getByRole("heading", { level: 2 }).boundingBox();
-      const copy = await section.locator("p").first().boundingBox();
-      const header = await section.locator("header").boundingBox();
-      const body = await section.locator("header + div").boundingBox();
-      expect(heading).not.toBeNull();
-      expect(copy).not.toBeNull();
-      expect(header).not.toBeNull();
-      expect(body).not.toBeNull();
-      if (width >= 900) {
-        expect(Math.abs(header!.y - body!.y)).toBeLessThan(1);
-      }
-      if (width < 900) {
-        expect(copy!.y).toBeGreaterThan(heading!.y + heading!.height);
-      } else {
-        expect(heading!.x + heading!.width).toBeLessThan(copy!.x);
-      }
-    }
-  });
-
-  test(`services overview link sits with its introduction above the cards at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const section = page.getByTestId("services-overview");
-    const link = page.getByTestId("services-overview-link");
-    await expect(link).toHaveAttribute("href", "/services");
-    const linkBox = await link.boundingBox();
-    const cardBox = await section.getByTestId("service-card").first().boundingBox();
-    expect(linkBox).not.toBeNull();
-    expect(cardBox).not.toBeNull();
-    expect(linkBox!.y + linkBox!.height).toBeLessThan(cardBox!.y);
-    await link.click();
-    await expect(page).toHaveURL(/\/services$/);
-  });
-
   test(`services read as a short document with shared terms at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/services");
@@ -385,80 +374,10 @@ for (const width of [390, 970, 1440]) {
       if (width >= 900) expect(heading!.x + heading!.width).toBeLessThanOrEqual(copy!.x);
       else expect(copy!.y).toBeGreaterThan(heading!.y + heading!.height);
     }
-    const terms = page.getByTestId("engagement-terms");
-    await expect(terms.getByRole("listitem")).toHaveCount(6);
-    await expect(terms).toContainText("You own what we build.");
     await expect(page.getByTestId("services-ai-guide")).toHaveAttribute("href", "/resources/ai-automation-readiness");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
-
-  test(`company experience copy sits below its heading at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const section = page.getByTestId("founder-preview");
-    const heading = section.getByRole("heading", { level: 2 });
-    const copy = section.getByText("Rinsesoft is a founder-led process and technology firm", { exact: false });
-    const headingBox = await heading.boundingBox();
-    const copyBox = await copy.boundingBox();
-    expect(headingBox).not.toBeNull();
-    expect(copyBox).not.toBeNull();
-    expect(copyBox!.y).toBeGreaterThan(headingBox!.y + headingBox!.height);
-    expect(copyBox!.x).toBe(headingBox!.x);
-    await expect(section).not.toContainText("Work directly with Collin");
-    await expect(section.getByRole("link", { name: /Meet the firm behind the work/ })).toHaveAttribute("href", "/about");
-  });
 }
-
-for (const width of [375, 899, 900, 1440]) {
-  test(`homepage preserves the brand and keeps the hero contained at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await expect(page.getByTestId("site-header").getByRole("img")).toHaveCSS("filter", "none");
-    await expect(page.getByTestId("site-footer").getByRole("img")).toHaveCSS("filter", "none");
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 248, 243)");
-    await expect(page.getByTestId("home-hero-approach")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await expect(page.getByTestId("site-header-contact")).toHaveCSS("background-color", "rgb(204, 255, 0)");
-    await page.getByTestId("site-header-contact").hover();
-    await expect(page.getByTestId("site-header-contact")).toHaveCSS("text-decoration-line", "none");
-    await expect(page.getByTestId("home-hero-consultation")).toHaveCSS("background-color", "rgb(32, 45, 39)");
-    await page.getByTestId("home-hero-consultation").hover();
-    await expect(page.getByTestId("home-hero-consultation")).toHaveCSS("background-color", "rgb(204, 255, 0)");
-    await expect(page.getByTestId("home-hero-consultation")).toHaveCSS("color", "rgb(10, 10, 10)");
-    const hero = await page.getByTestId("home-hero").boundingBox();
-    const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
-    const approach = await page.getByTestId("home-hero-approach").boundingBox();
-    const cta = await page.getByTestId("home-hero-consultation").boundingBox();
-    expect(hero).not.toBeNull();
-    expect(heading).not.toBeNull();
-    expect(approach).not.toBeNull();
-    expect(cta).not.toBeNull();
-    for (const box of [heading!, approach!, cta!]) {
-      expect(box.x).toBeGreaterThanOrEqual(hero!.x);
-      expect(box.x + box.width).toBeLessThanOrEqual(hero!.x + hero!.width + 1);
-      expect(box.y + box.height).toBeLessThanOrEqual(hero!.y + hero!.height);
-    }
-    if (width >= 900) {
-      expect(heading!.x + heading!.width).toBeLessThan(approach!.x);
-    } else {
-      expect(approach!.y).toBeGreaterThan(cta!.y + cta!.height);
-    }
-  });
-}
-
-test("the homepage has no decorative graphics or animation and works without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  try {
-    await page.goto("http://127.0.0.1:8081/");
-    const hero = page.getByTestId("home-hero");
-    await expect(hero.locator("svg")).toHaveCount(0);
-    await expect(page.getByTestId("service-card").locator("svg")).toHaveCount(0);
-    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    await expect(page.getByTestId("home-hero-consultation")).toBeVisible();
-  } finally {
-    await context.close();
-  }
-});
 
 for (const width of [390, 1440, 1920]) {
   test(`the page background is flat and spans the viewport at ${width}px`, async ({ page }) => {
@@ -471,11 +390,8 @@ for (const width of [390, 1440, 1920]) {
       expect(bounds!.x).toBe(0);
       expect(bounds!.width).toBe(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      const intro = page.getByTestId("page-intro");
-      if (path !== "/") {
-        await expect(intro).toHaveCSS("background-image", "none");
-        expect((await intro.boundingBox())!.width).toBeLessThanOrEqual(880);
-      }
+      const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
+      expect(heading!.width).toBeLessThanOrEqual(1280);
     }
   });
 }

@@ -1,0 +1,29 @@
+.industries {
+  padding-block: var(--space-section);
+  background: var(--bg-tint);
+}
+
+h2 {
+  max-width: 46rem;
+}
+
+ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  list-style: none;
+}
+
+li {
+  color: var(--text-dim);
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
+  font-weight: 500;
+  font-stretch: var(--heading-width);
+}
+
+@media (min-width: 1000px) {
+  ul {
+    display: flex;
+    justify-content: space-between;
+  }
+}

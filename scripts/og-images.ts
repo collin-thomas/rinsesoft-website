@@ -19,8 +19,9 @@ async function pageFiles(directory: string): Promise<string[]> {
 }
 
 const assets = new Map([
-  ["/font.woff2", { path: join(outDir, "fonts/inter-latin-variable.woff2"), contentType: "font/woff2" }],
-  ["/logo.webp", { path: join(outDir, "img/rinsesoft-logo-no-rs-630.webp"), contentType: "image/webp" }],
+  ["/font.woff2", { path: join(outDir, "fonts/archivo-latin-variable.woff2"), contentType: "font/woff2" }],
+  ["/logo.svg", { path: join(outDir, "img/rinsesoft-logo-white.svg"), contentType: "image/svg+xml" }],
+  ["/scene.webp", { path: join(outDir, "img/scenes/hero-1700.webp"), contentType: "image/webp" }],
 ]);
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 let count = 0;
@@ -36,51 +37,45 @@ try {
   for (const file of await pageFiles(outDir)) {
     const path = relative(outDir, file).split(sep).join("/").replace(/\.html$/, "");
     const pagePath = path === "index" ? "/" : `/${path.replace(/\/index$/, "/")}`;
-    const { headline, description } = ogContent(await readFile(file, "utf8"), file);
+    const { headline } = ogContent(await readFile(file, "utf8"), file);
     await page.setContent(String(html`<!DOCTYPE html>
       <html lang="en"><head><meta charset="utf-8"><style>
         @font-face {
-          font-family: Inter;
+          font-family: Archivo;
           src: url("https://og-assets.invalid/font.woff2") format("woff2");
           font-weight: 100 900;
+          font-stretch: 62% 125%;
         }
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; }
         body {
-          margin: 0; width: 1200px; height: 630px; padding: 52px 64px;
-          color: #202d27; background: #f8f8f3; font-family: Inter, sans-serif;
-          display: flex; flex-direction: column;
+          position: relative; width: 1200px; height: 630px; padding: 60px 64px; overflow: hidden;
+          color: #fff; background: #12100f; font-family: Archivo, sans-serif;
+          display: flex; flex-direction: column; justify-content: space-between;
         }
-        header { display: flex; align-items: center; justify-content: space-between; }
-        img { width: 280px; height: 35px; object-fit: contain; }
-        main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
-        h1 { margin: 0; max-width: 1030px; font-size: 58px; line-height: 1.12; font-weight: 650; letter-spacing: -2px; }
-        p { margin: 0; max-width: 980px; font-size: 25px; line-height: 1.5; color: #566159; }
-        footer { display: flex; align-items: center; gap: 18px; font-size: 18px; color: #566159; }
-        .rule { flex: 1; height: 1px; background: #d8dfd5; }
-        .cta {
-          padding: 10px 16px; border-radius: 3px; background: #ccff00;
-          color: #0a0a0a; font-size: 16px; font-weight: 600;
+        .scene { position: absolute; top: 0; left: -108px; height: 560px; width: auto; mask-image: linear-gradient(#000 70%, transparent); }
+        .shade { position: absolute; inset: 0; background: linear-gradient(in oklab to right, #12100f 12%, transparent 80%), linear-gradient(in oklab to bottom, #12100f, transparent 35%); }
+        .logo { position: relative; width: 300px; height: auto; }
+        h1 {
+          position: relative; max-width: 620px; font-size: 52px; line-height: 1.1; font-weight: 560;
+          font-stretch: 116%; letter-spacing: -1px; text-wrap: balance; white-space: pre-line; text-shadow: 0 0 24px #12100f;
         }
       </style></head><body>
-        <header><img src="https://og-assets.invalid/logo.webp" alt="Rinsesoft"></header>
-        <main><h1>${headline}</h1><p>${description}</p></main>
-        <footer><span>${pagePath}</span><span class="rule"></span><span class="cta">Let's talk through your priorities</span></footer>
+        <img class="scene" src="https://og-assets.invalid/scene.webp" alt=""><div class="shade"></div>
+        <img class="logo" src="https://og-assets.invalid/logo.svg" alt="Rinsesoft">
+        <h1>${headline.replaceAll(". ", ".\n")}</h1>
       </body></html>`));
     await page.evaluate(async () => {
-      await document.fonts.load("650 58px Inter");
+      await document.fonts.load("560 52px Archivo");
       await document.fonts.ready;
-      if (!document.fonts.check("650 58px Inter")) {
-        throw new Error("The self-hosted Inter font failed to load for the OG card.");
+      if (!document.fonts.check("560 52px Archivo")) {
+        throw new Error("The self-hosted Archivo font failed to load for the OG card.");
       }
       await Promise.all([...document.images].map((image) => image.decode()));
     });
     const fits = await page.evaluate(() => {
       const heading = document.querySelector("h1")!.getBoundingClientRect();
-      const description = document.querySelector("p")!.getBoundingClientRect();
-      const header = document.querySelector("header")!.getBoundingClientRect();
-      const footer = document.querySelector("footer")!.getBoundingClientRect();
-      return heading.top >= header.bottom + 20 && description.bottom <= footer.top - 20
-        && document.documentElement.scrollWidth === 1200 && document.documentElement.scrollHeight === 630;
+      const logo = document.querySelector(".logo")!.getBoundingClientRect();
+      return heading.top >= logo.bottom + 20 && heading.bottom <= 630 - 40;
     });
     if (!fits) throw new Error(`OG card text does not fit the 1200x630 canvas: ${file}`);
     const output = join(outDir, socialImagePath(pagePath).slice(1));

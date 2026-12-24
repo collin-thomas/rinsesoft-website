@@ -3,6 +3,7 @@ html {
 }
 
 .space {
+  background: var(--ink);
   height: calc(120px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -12,13 +13,13 @@ html {
   left: 0;
   right: 0;
   z-index: 2;
-  padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  padding: 1rem var(--gutter) calc(1rem + env(safe-area-inset-bottom, 0px));
   background: var(--bg-secondary);
   border-top: 1px solid var(--border);
 }
 
 .content {
-  max-width: calc(var(--max-width) - 4rem);
+  max-width: var(--max-width);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;

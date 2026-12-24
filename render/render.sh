@@ -1,0 +1,33 @@
+#!/bin/bash
+# Renders the site's pictures and writes the responsive WebP files. See README.md.
+#   render/render.sh                 every scene
+#   render/render.sh hero stage0 1600 1000 180 600 1000 1600
+#   SKIP_RENDER=1 render/render.sh   only convert the PNGs that are already in $PNG_DIR
+set -euo pipefail
+cd "$(dirname "$0")/.."
+blender="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+png="${PNG_DIR:-render/png}"
+out=src/pages/img/scenes
+mkdir -p "$png" "$out"
+
+# scene, width, height, samples, WebP widths
+while read -r scene width height samples widths; do
+  if [ $# -gt 0 ] && [[ " $* " != *" $scene "* ]]; then continue; fi
+  if [ -z "${SKIP_RENDER:-}" ]; then
+    "$blender" -b --factory-startup --python-exit-code 1 -P render/scenes.py -- "$scene" "$width" "$height" "$samples" "$PWD/$png/$scene.png" > /dev/null
+  fi
+  for w in $widths; do
+    cwebp -quiet -q 80 -alpha_q 85 -m 6 -resize "$w" 0 "$png/$scene.png" -o "$out/$scene-$w.webp"
+  done
+done <<'SCENES'
+hero 2880 1215 220 1700 2880
+hero-tall 1200 1200 200 480 800 1200
+stage0 1600 1000 180 600 1000 1600
+stage1 1600 1000 180 600 1000 1600
+stage2 1600 1000 180 600 1000 1600
+stage3 1600 1000 180 600 1000 1600
+fifth 1800 840 160 600 1100 1800
+knurl 2880 1080 200 1400 2880
+joint 2400 1000 200 800 1400 2400
+leather 2400 900 200 1200 2400
+SCENES

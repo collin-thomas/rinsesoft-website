@@ -1,10 +1,30 @@
 .experience {
-  padding: var(--space-section) 0;
-  border-top: 1px solid var(--border);
+  padding-block: var(--space-section);
+  background: var(--bg-tint);
 }
 
-.note {
-  font-size: 0.75rem;
+h2 {
+  max-width: 46rem;
+}
+
+dl {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: 2.5rem;
+}
+
+dt {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+dd {
+  margin-top: 0.35rem;
   color: var(--text-dim);
-  margin-top: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

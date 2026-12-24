@@ -1,19 +1,37 @@
 .intro {
-  padding: var(--space-section) 0 3rem;
-  max-width: 880px;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background-color: var(--ink);
+  color: var(--on-ink);
 }
 
 h1 {
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  letter-spacing: -0.035em;
-  font-weight: 600;
-  line-height: 1.1;
+  max-width: 54rem;
+  font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 
 p {
-  max-width: 700px;
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: var(--text-dim);
-  margin-top: 1.75rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--on-ink-dim);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: 1rem;
+}
+
+.links:empty {
+  display: none;
+}
+
+.intro :focus-visible {
+  outline-color: var(--on-ink);
 }

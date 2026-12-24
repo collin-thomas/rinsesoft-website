@@ -1,3 +1,8 @@
+/* Stacked on a tablet, the portrait must not fill the screen. */
+figure {
+  max-width: 28rem;
+}
+
 img {
   display: block;
   width: 100%;
@@ -6,16 +11,15 @@ img {
 }
 
 figcaption {
-  padding: 1.25rem 0;
+  padding-top: 1rem;
   font-size: 0.9rem;
   font-weight: 600;
-  border-bottom: 1px solid var(--border);
 }
 
 figcaption span {
   display: block;
   margin-top: 0.25rem;
   color: var(--text-dim);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 400;
 }

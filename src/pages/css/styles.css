@@ -1,28 +1,40 @@
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-latin-variable.woff2") format("woff2");
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: optional;
 }
 
 :root {
   color-scheme: light;
-  --bg-primary: #f8f8f3;
+
+  /* Light pages: white, and the pale grey of brushed aluminium. */
+  --bg-primary: #ffffff;
   --bg-secondary: #ffffff;
-  --bg-tint: #eef0e8;
-  --accent: #ccff00;
-  --accent-hover: #e0ff66;
-  --text-main: #202d27;
-  --text-dim: #566159;
-  --border: #d8dfd5;
-  --border-strong: #858f85;
-  --on-accent: #0a0a0a;
-  --on-dark-dim: #c3cbc3;
-  --panel-shadow: 0 1px 2px #202d270a;
+  --bg-tint: #e8e9ea;
+  --text-main: #171513;
+  --text-dim: #55514c;
+  --border: #d4d4d3;
+  --border-strong: #85827d;
+
+  /* Dark bands: black leather. */
+  --ink: #12100f;
+  --ink-soft: #3a332e;
+  --ink-border: #3d3935;
+  --on-ink: #ffffff;
+  --on-ink-dim: #c9c4bd;
+
+  /* The one warm color, taken from the walnut in the pictures. */
+  --walnut: #7a4a2b;
+
+  --heading-weight: 540;
+  --heading-width: 116%;
   --transition: color 0.2s, background-color 0.2s, border-color 0.2s;
-  --max-width: 1280px;
-  --space-section: clamp(3.5rem, 7vw, 6rem);
+  --max-width: 80rem;
+  --gutter: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - var(--max-width)) / 2));
+  --space-section: clamp(4rem, 8vw, 7.5rem);
 }
 
 * {
@@ -46,8 +58,8 @@ html {
   left: 1rem;
   z-index: 10;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--bg-secondary);
+  color: var(--text-main);
 }
 
 .skip-link:focus {
@@ -55,7 +67,7 @@ html {
 }
 
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Archivo", system-ui, -apple-system, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-main);
   line-height: 1.65;
@@ -70,21 +82,16 @@ h1,
 h2,
 h3 {
   overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
   text-underline-offset: 0.25em;
-}
-
-.eyebrow {
-  display: block;
-  color: var(--text-dim);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
 }
 
 .button {
@@ -98,7 +105,7 @@ a {
   color: var(--bg-secondary);
   border: 1px solid var(--text-main);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
   border-radius: 4px;
   transition: background 0.2s, border-color 0.2s;
@@ -106,16 +113,15 @@ a {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
   }
 }
 
 .text-link {
   display: inline-block;
   padding: 0.75rem 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -127,22 +133,40 @@ a {
   }
 }
 
-.section {
-  padding: var(--space-section) 0;
+/* Every section runs edge to edge, so its color can; its content keeps to one middle column. */
+.container > main > * {
+  padding-inline: var(--gutter);
 }
 
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1.5rem;
+/* The heading that opens a section, on every page. */
+.section-title {
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+/* On a dark band the one button is white. */
+.button.on-dark {
+  background: var(--bg-secondary);
+  border-color: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+.text-link.on-dark {
+  color: var(--on-ink);
+}
+
+@media (hover: hover) {
+  .button.on-dark:hover {
+    background: var(--bg-tint);
+    border-color: var(--bg-tint);
+  }
+
+  .text-link.on-dark:hover {
+    color: var(--on-ink);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,21 +182,11 @@ a {
   }
 }
 
-@media (min-width: 900px) {
-  .container {
-    padding: 0 3rem;
-  }
-
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-}
-
-.resource-article {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: var(--space-section) 0;
+/* A guide is one narrow column, centered. */
+.container > main > .resource-article {
+  --max-width: 46rem;
+  --gutter: max(1.25rem, calc((100vw - var(--max-width)) / 2));
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
 }
 
 .resource-article-header {
@@ -185,9 +199,10 @@ a {
 
 .resource-article-header h1 {
   font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-weight: 600;
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
   line-height: 1.12;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .resource-article-byline {
@@ -226,9 +241,10 @@ a {
   margin: 3rem 0 1.25rem;
   color: var(--text-main);
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 550;
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
   line-height: 1.3;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 
 .resource-article-prose h3 {
@@ -289,5 +305,26 @@ ol.guide-steps {
   ol.guide-steps[data-layout="grid"] {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 3rem;
+  }
+}
+
+/* A page of plain text under a page heading. */
+.container > main > .narrow {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.narrow > * {
+  max-width: 46rem;
+}
+
+/* Machined metal behind a page heading, dark where the words are. Too busy for a phone, so it starts at 700px. */
+@media (min-width: 700px) {
+  .knurled {
+    background-image:
+      linear-gradient(in oklab to bottom, var(--ink), transparent 55%),
+      linear-gradient(in oklab to right, var(--ink) 42%, transparent 115%),
+      image-set(url("/img/scenes/knurl-1400.webp") 1x, url("/img/scenes/knurl-2880.webp") 2x);
+    background-position: 100% 50%;
+    background-size: cover;
   }
 }

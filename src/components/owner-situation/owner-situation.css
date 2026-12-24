@@ -1,14 +1,14 @@
 .situation {
   display: grid;
   gap: 2rem;
-  border-top: 1px solid var(--border);
-  padding: var(--space-section) 0;
+  padding-block: var(--space-section);
 }
 
 h2 {
   font-size: clamp(1.9rem, 3.5vw, 2.75rem);
-  font-weight: 550;
-  letter-spacing: -0.03em;
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 

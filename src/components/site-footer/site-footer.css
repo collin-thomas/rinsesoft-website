@@ -1,15 +1,24 @@
 .site-footer {
   display: grid;
   gap: 0.75rem;
-  padding: 3.5rem 0 3rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 0.75rem;
+  padding: 3.5rem var(--gutter) 3rem;
+  border-top: 1px solid var(--ink-border);
+  background: var(--ink);
+  color: var(--on-ink-dim);
+  font-size: 0.8rem;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+.footer-logo {
+  justify-self: start;
 }
 
 .footer-logo img {
   display: block;
-  height: 32px;
+  height: 40px;
   width: auto;
 }
 
@@ -30,12 +39,20 @@
   margin-top: 0.75rem;
 }
 
+/* Too narrow for one row: three even columns, not a ragged wrap. */
+@media (max-width: 639px) {
+  .page-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+}
+
 .page-links a {
   padding: 0.75rem 0;
-  color: var(--text-main);
+  color: var(--on-ink);
   text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 550;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 @media (hover: hover) {
@@ -57,7 +74,7 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  color: var(--text-dim);
+  color: var(--on-ink-dim);
 }
 
 .social-icon {
@@ -66,8 +83,8 @@
 
 .social-links a:hover,
 .social-links a:focus-visible {
-  color: var(--accent-hover);
-  background-color: var(--text-main);
+  color: var(--text-main);
+  background-color: var(--on-ink);
   border-radius: 25px;
 }
 
@@ -78,7 +95,7 @@
 
 .attribution {
   margin-top: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--ink-border);
 }
 
 .legal {
@@ -87,8 +104,8 @@
 
 .attribution a,
 .legal a {
-  color: var(--text-main);
-  text-decoration: none;
+  color: var(--on-ink);
+  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
@@ -96,7 +113,7 @@
 .attribution a:focus-visible,
 .legal a:hover,
 .legal a:focus-visible {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 @media (min-width: 900px) {
@@ -143,6 +160,6 @@
     grid-row: 3;
     margin-top: 1.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ink-border);
   }
 }

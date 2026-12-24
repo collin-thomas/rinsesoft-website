@@ -1,11 +1,21 @@
 .checklist {
-  padding: var(--space-section) 0;
-  border-top: 1px solid var(--border);
+  padding-block: var(--space-section);
+  background: var(--bg-tint);
 }
 
 p {
   color: var(--text-dim);
   line-height: 1.8;
+}
+
+.title {
+  max-width: 46rem;
+}
+
+.lead {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
 }
 
 .note {

@@ -1,136 +1,120 @@
 .hero {
-  padding: var(--space-section) 0;
-  display: grid;
-  gap: 3rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.hero :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+.copy {
+  position: relative;
+  padding-block: 1.5rem 2.5rem;
 }
 
 h1 {
-  font-size: clamp(2.7rem, 4.5vw, 4.15rem);
-  font-weight: 550;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  max-width: 680px;
+  font-size: clamp(1.9rem, 1.1rem + 3.7vw, 4.25rem);
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  letter-spacing: -0.02em;
+  line-height: 1.06;
 }
 
-.copy p {
-  font-size: 1.05rem;
-  color: var(--text-dim);
-  margin: 1.5rem 0;
-  max-width: 560px;
-  line-height: 1.75;
+p {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  color: var(--on-ink-dim);
+  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
+  gap: 0.75rem 2rem;
   margin-top: 2rem;
 }
 
-.accent-text {
+.scene {
   display: block;
+  margin-inline: calc(-1 * var(--gutter));
 }
 
-.copy .commitment {
-  color: var(--text-main);
-  font-size: 0.9rem;
-  font-weight: 550;
+.scene-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.starting-point {
-  display: inline-block;
-  padding: 0.75rem 0;
-  margin-top: 0.5rem;
-  color: var(--text-dim);
-  font-size: 0.8rem;
-}
-
-@media (hover: hover) {
-  .starting-point:hover {
-    color: var(--text-main);
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
+/* A phone has no room for a second link beside the button; the menu has the same one. */
+@media (max-width: 459px) {
+  .second {
+    display: none;
   }
 }
 
-.approach {
-  background: var(--bg-secondary);
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: var(--panel-shadow);
+@media (max-width: 1099px) {
+  .scene-image {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
 }
 
-.approach header {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
-  border-bottom: 1px solid var(--border);
-}
-
-.label {
-  color: var(--text-dim);
-  margin-bottom: 0.6rem;
-}
-
-h2 {
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-  line-height: 1.25;
-  font-weight: 550;
-  letter-spacing: -0.025em;
-}
-
-ol {
-  list-style: none;
-  counter-reset: step;
-}
-
-li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem);
-  border-bottom: 1px solid var(--border);
-}
-
-li::before {
-  content: counter(step, decimal-leading-zero);
-  grid-row: 1 / span 2;
-  padding-top: 0.15rem;
-  color: var(--text-dim);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-li > * {
-  grid-column: 2;
-}
-
-li strong {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-li span {
-  margin-top: 0.25rem;
-  font-size: 0.84rem;
-  color: var(--text-dim);
-  line-height: 1.6;
-}
-
-.principle {
-  padding: 1rem clamp(1.25rem, 2.5vw, 2rem);
-  background: var(--bg-tint);
-  border-radius: 0 0 5px 5px;
-  font-size: 0.8rem;
-  font-weight: 550;
-}
-
-@media (min-width: 900px) {
+/* Wide: the panel fills the band, held to the content column and fading into the ink on very wide screens. */
+@media (min-width: 1100px) {
   .hero {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(33rem, 48vw, 46rem);
+    overflow: hidden;
+  }
+
+  .copy {
+    max-width: min(38rem, 42vw);
+    padding-block: 3rem 5rem;
+  }
+
+  h1,
+  p {
+    text-shadow: 0 0 1.5rem var(--ink);
+  }
+
+  p {
+    max-width: min(33rem, 39vw);
+  }
+
+  .scene {
+    position: absolute;
+    inset-block: 0;
+    right: max(0px, (100% - 2200px) / 2);
+    width: min(100%, 2200px);
+    margin: 0;
+  }
+
+  .scene-image {
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+
+  .scene::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(in oklab to right, var(--ink) 20%, transparent 62%),
+      linear-gradient(in oklab to bottom, var(--ink), transparent 22%);
+    content: "";
+  }
+}
+
+/* Wider than the picture: its edges melt into the band. */
+@media (min-width: 2000px) {
+  .scene-image {
+    mask-image: linear-gradient(to left, transparent, #000 5%);
   }
 }
