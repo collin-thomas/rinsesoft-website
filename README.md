@@ -25,7 +25,8 @@ npm run build
 
 The build generates a unique 1200x630 JPEG social card for every page at
 `dist/img/og/`, using that page's visible H1 headline, the white
-logo, the homepage landscape, and the self-hosted Archivo font. Install the renderer once locally with
+logo, the page's own first picture (the homepage landscape when it has none), and the
+self-hosted Archivo font. Install the renderer once locally with
 `npx playwright install chromium`; Netlify installs it before building.
 Cards use `.jpg` URLs, JPEG quality 85, and matching `image/jpeg` metadata,
 following the format used by the original social image and Bascik's docs.
