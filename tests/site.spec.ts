@@ -373,8 +373,11 @@ test("an unknown address answers with the 404 page", async ({ page }) => {
 
 test("every guide on the resources page has its own picture", async ({ page }) => {
   await page.goto("/resources");
-  const pictures = await page.getByTestId("resource-card").locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
-  expect(new Set(pictures).size).toBe(8);
+  const cards = page.getByTestId("resource-card");
+  const pictures = await cards.locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
+  expect(pictures.length).toBeGreaterThan(0);
+  expect(pictures).toHaveLength(await cards.count());
+  expect(new Set(pictures).size).toBe(pictures.length);
 });
 
 test("how we work shows four stages and the terms", async ({ page }) => {
