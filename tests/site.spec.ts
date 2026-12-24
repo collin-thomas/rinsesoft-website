@@ -429,37 +429,59 @@ test("the homepage shows six kinds of business, each with its own picture", asyn
   const cards = page.getByTestId("industry-card");
   await expect(cards).toHaveCount(6);
   await expect(cards.filter({ hasText: "Home and property services" })).toBeVisible();
-  const pictures = await cards.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
-  expect(new Set(pictures).size).toBe(6);
+  const pictures = new Set<string>();
+  for (const picture of await cards.locator("img").all()) {
+    await picture.scrollIntoViewIfNeeded();
+    pictures.add(await picture.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, "");
+    }));
+  }
+  expect(pictures.size).toBe(6);
 });
 
 for (const width of [1100, 1440, 1920, 2560, 5120]) {
   test(`the homepage words stay readable over the picture at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    const words = page.getByTestId("home-hero").locator("p");
-    const [r, g, b] = await words.evaluate((p) => getComputedStyle(p).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
-    const box = (await words.boundingBox())!;
-    await page.addStyleTag({ content: "[data-testid=home-hero] p { visibility: hidden }" });
-    const shot = (await page.screenshot({ clip: box })).toString("base64");
-    const lightest = await page.evaluate(async (data) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${data}`;
-      await image.decode();
-      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
-      const context = canvas.getContext("2d")!;
-      context.drawImage(image, 0, 0);
-      const pixels = context.getImageData(0, 0, image.width, image.height).data;
-      let most = [0, 0, 0];
-      for (let i = 0; i < pixels.length; i += 4) {
-        if (pixels[i] + pixels[i + 1] + pixels[i + 2] > most[0] + most[1] + most[2]) most = [...pixels.slice(i, i + 3)];
-      }
-      return most;
-    }, shot);
-    const luminance = (rgb: number[]) => {
-      const [red, green, blue] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
-      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-    };
-    expect((luminance([r, g, b]) + 0.05) / (luminance(lightest) + 0.05)).toBeGreaterThanOrEqual(4.5);
+    const hero = page.getByTestId("home-hero");
+    await hero.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+    const words = await Promise.all([
+      { text: hero.getByRole("heading"), least: 3 },
+      { text: hero.locator("p"), least: 4.5 },
+      { text: page.getByTestId("home-hero-consultation"), least: 4.5 },
+      { text: page.getByTestId("home-hero-how"), least: 4.5 },
+    ].map(async ({ text, least }) => ({
+      least,
+      ...await text.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const { x, y, width, height } = range.getBoundingClientRect();
+        return { clip: { x, y, width, height }, color: getComputedStyle(element).color };
+      }),
+    })));
+    // Hides the words and keeps the picture and its shading, so each clip is the background alone.
+    await page.addStyleTag({ content: "[data-testid=home-hero] * { color: transparent !important; text-decoration: none !important; text-shadow: none !important }" });
+    await page.waitForTimeout(300); // the button's color transition
+    for (const { least, clip, color } of words) {
+      const shot = (await page.screenshot({ clip })).toString("base64");
+      const contrast = await page.evaluate(async ({ shot, color }) => {
+        const luminance = (rgb: ArrayLike<number>) => {
+          const [r, g, b] = [rgb[0], rgb[1], rgb[2]].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const image = new Image();
+        image.src = `data:image/png;base64,${shot}`;
+        await image.decode();
+        const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, image.width, image.height).data;
+        let lightest = 0;
+        for (let i = 0; i < pixels.length; i += 4) lightest = Math.max(lightest, luminance(pixels.subarray(i, i + 3)));
+        return (luminance(color.match(/[\d.]+/g)!.map(Number)) + 0.05) / (lightest + 0.05);
+      }, { shot, color });
+      expect(contrast).toBeGreaterThanOrEqual(least);
+    }
   });
 }

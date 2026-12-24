@@ -1,7 +1,7 @@
 #!/bin/bash
 # Renders the site's pictures and writes the responsive WebP files. See README.md.
 #   render/render.sh                 every scene
-#   render/render.sh hero stage0 1600 1000 180 600 1000 1600
+#   render/render.sh hero stage0     only these
 #   SKIP_RENDER=1 render/render.sh   only convert the PNGs that are already in $PNG_DIR
 set -euo pipefail
 cd "$(dirname "$0")/.."

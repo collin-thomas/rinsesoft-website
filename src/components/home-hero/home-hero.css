@@ -115,6 +115,6 @@ p {
 /* Wider than the picture: its edges melt into the band. */
 @media (min-width: 2000px) {
   .scene-image {
-    mask-image: linear-gradient(to left, transparent, #000 5%);
+    mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / 0.12) 4%, rgb(0 0 0 / 0.5) 11%, rgb(0 0 0 / 0.88) 18%, #000 23%);
   }
 }

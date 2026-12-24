@@ -1,6 +1,6 @@
 """The pictures on rinsesoft.com, built and lit in Blender (Cycles) from this one file. See render/README.md.
 
-Metal is the client's business. Walnut is what Rinsesoft builds. Leather is the bench it all sits on.
+Brushed metal, walnut and leather recur in one light; none of them stands for anything by itself.
 
 blender -b --factory-startup -P render/scenes.py -- <scene> <width> <height> <samples> <out.png>
 """
@@ -261,18 +261,16 @@ def warehouse(x, z, w, d, h, docks, trucks):
 
 
 def walkway(x0, z0, x1, z1, y, w):
-    """The walnut link that joins the buildings."""
+    """The covered metal link that joins the buildings."""
     dx, dz = x1 - x0, z1 - z0
     length = math.hypot(dx, dz)
     with within((x0 + x1) / 2, (z0 + z1) / 2, math.degrees(math.atan2(dx, dz))):
         box(0, y, 0, w, .22, length, ALU)
         box(0, y + 1.5, 0, w + .2, .2, length + .2, ALU)
-        n, legs = int(length / 1.1) + 1, int(length / 4.5) + 1
+        n = int(length / 1.1) + 1
         for s in (-1, 1):
             for i in range(n + 1):
                 box(s * (w / 2 - .1), y, -length / 2 + .08 + i * (length - .16) / n, .14, 1.6, .14, ALU)
-            for i in range(legs + 1 if y > .5 else 0):
-                box(s * (w / 2 - .2), 0, -length / 2 + .3 + i * (length - .6) / legs, .2, y, .2, ALU)
 
 
 def softbox(at, target, w, h, power, colour=(1, 1, 1)):
@@ -321,7 +319,7 @@ def front(size, power):
 
 
 def bench(size=1, ground=0):
-    """Black leather under three soft lights: how everything is shown. A larger subject gets the same light, scaled up."""
+    """Black leather under three soft lights: how most subjects are shown. A larger subject gets the same light, scaled up."""
     roll(-90 * size, ground, 200 * size, .1, "leather", 120 * size)
     sky(.30, .05)
     for at, target, w, h, power, colour in (
