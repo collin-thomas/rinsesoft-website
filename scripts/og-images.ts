@@ -20,7 +20,7 @@ async function pageFiles(directory: string): Promise<string[]> {
 
 const assets = new Map([
   ["/font.woff2", { path: join(outDir, "fonts/archivo-latin-variable.woff2"), contentType: "font/woff2" }],
-  ["/logo.svg", { path: join(outDir, "img/rinsesoft-logo-white.svg"), contentType: "image/svg+xml" }],
+  ["/logo.svg", { path: join(outDir, "img/rinsesoft-logo-green.svg"), contentType: "image/svg+xml" }],
 ]);
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 let count = 0;
