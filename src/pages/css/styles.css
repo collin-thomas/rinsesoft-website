@@ -1,3 +1,4 @@
+/* font.css builds the everyday characters into the page. This full file is only fetched for the rest, such as é. */
 @font-face {
   font-family: "Archivo";
   src: url("/fonts/archivo-latin-variable.woff2") format("woff2");
@@ -5,6 +6,7 @@
   font-weight: 100 900;
   font-stretch: 62% 125%;
   font-display: optional;
+  unicode-range: U+A1-A8, U+AA, U+AC-AD, U+AF-B6, U+B8-BA, U+BC-D6, U+D8-17F, U+2BC-2DC, U+300-323, U+2009, U+201A, U+201E, U+2032-203A, U+2044, U+20AC, U+2215;
 }
 
 :root {

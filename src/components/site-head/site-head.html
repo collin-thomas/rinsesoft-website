@@ -16,5 +16,6 @@ Shared page metadata and crawler tags.
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/img/favicon-v2.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon-v2.png">
-<link rel="preload" as="font" href="/fonts/archivo-latin-variable.woff2" type="font/woff2" crossorigin>
 <script data-bascik-build src="site-head.ts"></script>
+<!-- The font is already in the page: unpack it before the first layout, so no text moves. -->
+<script>document.fonts.load("1em Archivo");</script>
