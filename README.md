@@ -150,10 +150,10 @@ restraint: no pictures of knobs, stitching, or car parts. The rules:
   No single part is picked out in walnut as a code. Joints are real dovetails that would hold.
 - Knurling is machined metal in low light behind interior page headings (`.knurled`), never a trim.
 - One sentence per heading, saying one thing. No sentence ends in a preposition.
-- The logo is white on dark. The brand's green outlines the one button on a
-  dark band and appears nowhere else.
+- The logo is white on dark. The main button on a dark band is white: green
+  fought the browns, and a rendered metal button looked like a plaque.
 - One typeface, Archivo, set wide for headings and at normal width for text.
-- Every picture is our own render (see `render/README.md`): no stock photos or icons.
+- Every picture except the founder portrait is our own render (see `render/README.md`): no stock photos or icons.
 - Tokens live in `src/pages/css/styles.css`. `--gutter` caps content at 80rem while band
   colors run edge to edge, so pages hold from 360px to very wide screens.
 

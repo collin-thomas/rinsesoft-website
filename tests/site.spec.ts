@@ -375,15 +375,16 @@ test("the homepage loads only its hero picture eagerly", async ({ page }) => {
   await expect(page.getByTestId("founder-preview-about")).toHaveAttribute("href", "/about");
 });
 
-test("the brand green only outlines the main button on a dark band", async ({ page }) => {
+test("the main button on a dark band is white, and no green is left on the page", async ({ page }) => {
   await page.goto("/");
-  const green = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap((element) => {
-    const style = getComputedStyle(element);
-    return ["color", "backgroundColor", "borderTopColor"]
-      .filter((property) => style[property as "color"] === "rgb(212, 255, 0)")
-      .map((property) => `${element.getAttribute("data-testid")} ${property}`);
-  }));
-  expect(green).toEqual(["home-hero-consultation borderTopColor", "discovery-cta-contact borderTopColor"]);
+  for (const button of ["home-hero-consultation", "discovery-cta-contact"]) {
+    await expect(page.getByTestId(button)).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  }
+  const green = await page.evaluate(() => [...document.querySelectorAll("*")].filter((element) => {
+    const { color, backgroundColor, borderTopColor } = getComputedStyle(element);
+    return [color, backgroundColor, borderTopColor].some((value) => /rgb\((204|212|224), 255, /.test(value));
+  }).length);
+  expect(green).toBe(0);
 });
 
 for (const width of [390, 970, 1440]) {
