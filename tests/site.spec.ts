@@ -78,7 +78,9 @@ for (const path of paths) {
         if (new URL(request.url()).origin !== "http://127.0.0.1:8081") external.push(request.url());
       });
       page.on("response", (response) => {
-        if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+        // The missing page itself answers 404, as it should; nothing it loads may.
+        const expected = path === "/404" && response.request().isNavigationRequest() ? 404 : 200;
+        if (response.status() !== expected && response.status() !== 304) errors.push(`${response.status()} ${response.url()}`);
       });
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -433,10 +435,8 @@ test("the homepage shows six kinds of business, each with its own picture", asyn
   const pictures = new Set<string>();
   for (const picture of await cards.locator("img").all()) {
     await picture.scrollIntoViewIfNeeded();
-    pictures.add(await picture.evaluate(async (image: HTMLImageElement) => {
-      await image.decode();
-      return new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, "");
-    }));
+    await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    pictures.add(await picture.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, "")));
   }
   expect(pictures.size).toBe(6);
 });
