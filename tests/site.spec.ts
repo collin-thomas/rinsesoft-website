@@ -478,9 +478,13 @@ for (const width of [1100, 1440, 1920, 2560, 5120]) {
         const context = canvas.getContext("2d")!;
         context.drawImage(image, 0, 0);
         const pixels = context.getImageData(0, 0, image.width, image.height).data;
-        let lightest = 0;
-        for (let i = 0; i < pixels.length; i += 4) lightest = Math.max(lightest, luminance(pixels.subarray(i, i + 3)));
-        return (luminance(color.match(/[\d.]+/g)!.map(Number)) + 0.05) / (lightest + 0.05);
+        const word = luminance(color.match(/[\d.]+/g)!.map(Number));
+        let worst = 21;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const behind = luminance(pixels.subarray(i, i + 3));
+          worst = Math.min(worst, (Math.max(word, behind) + 0.05) / (Math.min(word, behind) + 0.05));
+        }
+        return worst;
       }, { shot, color });
       expect(contrast).toBeGreaterThanOrEqual(least);
     }
