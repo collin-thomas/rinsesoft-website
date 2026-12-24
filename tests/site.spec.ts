@@ -9,7 +9,7 @@ declare global {
 const paths = [
   "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
   "/resources", "/privacy", "/success", "/404",
-  ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "outsourcing-renamed", "capture-business-knowledge",
+  ...["bring-in-an-acquired-company", "business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "outsourcing-renamed", "capture-business-knowledge",
     "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`),
 ];
 
