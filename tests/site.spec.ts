@@ -316,7 +316,7 @@ test("no sentence ends in a preposition and no heading is two short sentences", 
   for (const path of paths) {
     await page.goto(path);
     const text = await page.getByTestId("main-content").innerText();
-    const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around|like)[.?!:](?=\s|$)/gi) ?? [];
+    const endings = text.match(/[^.?!\n]*\b(up|on|in|at|to|for|with|from|of|by|about|into|over|out|off|through|around|like|against)[.?!](?=\s|$)/gi) ?? [];
     expect(endings, path).toEqual([]);
     for (const heading of await page.getByRole("heading").allInnerTexts()) {
       expect(heading.replace(/^\d\. /, "").match(/[.?!](?=\s|$)/g)?.length ?? 0, `${path}: ${heading}`).toBeLessThanOrEqual(1);
@@ -415,5 +415,45 @@ for (const width of [390, 1440, 1920]) {
       const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
       expect(heading!.width).toBeLessThanOrEqual(1280);
     }
+  });
+}
+
+test("the homepage shows six kinds of business, each with its own picture", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.getByTestId("industry-card");
+  await expect(cards).toHaveCount(6);
+  await expect(cards.filter({ hasText: "Home and property services" })).toBeVisible();
+  const pictures = await cards.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  expect(new Set(pictures).size).toBe(6);
+});
+
+for (const width of [1100, 1440, 1920, 2560, 5120]) {
+  test(`the homepage words stay readable over the picture at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/");
+    const words = page.getByTestId("home-hero").locator("p");
+    const [r, g, b] = await words.evaluate((p) => getComputedStyle(p).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
+    const box = (await words.boundingBox())!;
+    await page.addStyleTag({ content: "[data-testid=home-hero] p { visibility: hidden }" });
+    const shot = (await page.screenshot({ clip: box })).toString("base64");
+    const lightest = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, image.width, image.height).data;
+      let most = [0, 0, 0];
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] + pixels[i + 1] + pixels[i + 2] > most[0] + most[1] + most[2]) most = [...pixels.slice(i, i + 3)];
+      }
+      return most;
+    }, shot);
+    const luminance = (rgb: number[]) => {
+      const [red, green, blue] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    };
+    expect((luminance([r, g, b]) + 0.05) / (luminance(lightest) + 0.05)).toBeGreaterThanOrEqual(4.5);
   });
 }

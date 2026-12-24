@@ -21,8 +21,8 @@ h3 {
 }
 
 .link {
-  text-decoration-thickness: 2px;
-  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border-strong);
   transition: color 0.2s, text-decoration-color 0.2s;
 }
 

@@ -106,8 +106,8 @@ p {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(in oklab to right, var(--ink) 20%, transparent 62%),
-      linear-gradient(in oklab to bottom, var(--ink), transparent 22%);
+      linear-gradient(in oklab to right, var(--ink) 18%, color-mix(in oklab, var(--ink) 78%, transparent) 42%, transparent 64%),
+      linear-gradient(in oklab to bottom, var(--ink) 4%, transparent 19%);
     content: "";
   }
 }

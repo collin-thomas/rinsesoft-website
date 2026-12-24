@@ -9,21 +9,21 @@ h2 {
 
 ul {
   display: grid;
-  gap: 0.6rem;
+  gap: 1.5rem 1.75rem;
   margin-top: clamp(2rem, 4vw, 3.5rem);
   list-style: none;
 }
 
-li {
-  color: var(--text-dim);
-  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.6rem);
-  font-weight: 500;
-  font-stretch: var(--heading-width);
+@media (min-width: 600px) {
+  ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
 }
 
 @media (min-width: 1000px) {
   ul {
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 3rem;
   }
 }
