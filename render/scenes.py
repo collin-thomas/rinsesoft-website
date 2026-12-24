@@ -730,6 +730,11 @@ def place_scene():
         softbox((9, 5, 13), (1, 1, 0), 9, 4, 700, (.95, .97, 1))
         softbox((-8, 10, -12), (0, 2, 0), 12, 5, 330, (.95, .97, 1))
         camera((.4, 1.2, .2), 30, 38, 36, 40, blur=2.2, focus=(0, 3, 2.6))
+    elif name == "guide-group":  # the same model as the homepage, from the other side
+        business("group")
+        bench(2, -1.2)
+        front(1, 26000)
+        camera((0, 2.4, 3), -34, 30, 100, 26)
     elif name.startswith("guide-"):  # one idea per guide
         guide(name.removeprefix("guide-"))
         bench()

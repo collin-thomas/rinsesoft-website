@@ -44,26 +44,41 @@ p {
   color: var(--text-dim);
 }
 
-/* The first and last guides each take a full row. */
-@media (min-width: 600px) {
-  .card:is(:first-child, :last-child) {
+/* The first guide takes a full row. The rest fill theirs however many there are: a guide left alone on the last row
+   takes all of it, and two left over share it. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .card:first-child,
+  .card:last-child:nth-child(even) {
     grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 900px) {
-  .card:is(:first-child, :last-child) {
+  .card {
+    grid-column: span 2;
+  }
+
+  .card:nth-child(3n + 2):nth-last-child(2),
+  .card:nth-child(3n):last-child {
+    grid-column: span 3;
+  }
+
+  .card:first-child,
+  .card:nth-child(3n + 2):last-child {
+    grid-column: 1 / -1;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
 
-  .card:is(:first-child, :last-child) h3 {
+  .card:first-child h3,
+  .card:nth-child(3n + 2):last-child h3 {
     font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
     line-height: 1.15;
   }
 
-  .card:is(:first-child, :last-child) p {
+  .card:first-child p,
+  .card:nth-child(3n + 2):last-child p {
     margin-top: 1rem;
     font-size: 1.1rem;
   }
