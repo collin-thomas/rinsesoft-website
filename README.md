@@ -143,14 +143,15 @@ website-type previews. No private client material is published.
 ### Visual and editorial direction
 
 The feel is weight, precision, and good materials. It comes through in finish, light, and
-restraint: no pictures of knobs, stitching, car parts, or buildings. The rules:
+restraint: no pictures of knobs, stitching, or car parts. The rules:
 
-- Pictures show joinery: walnut parts made to fit aluminium ones. Walnut is what we build.
-  The joints are real dovetails, with tails that widen toward their ends (1:6) and the grain
-  running along the part, so an owner who knows woodwork finds nothing wrong.
+- Pictures share one voice (brushed metal, walnut, leather, soft light on black) and vary their
+  subject to suit the words beside them: a road ahead, joinery, businesses, arches, a table.
+  No single part is picked out in walnut as a code. Joints are real dovetails that would hold.
 - Knurling is machined metal in low light behind interior page headings (`.knurled`), never a trim.
 - One sentence per heading, saying one thing. No sentence ends in a preposition.
-- The logo is white on dark. There is no lime and no other accent color.
+- The logo is white on dark. The brand's green outlines the one button on a
+  dark band and appears nowhere else.
 - One typeface, Archivo, set wide for headings and at normal width for text.
 - Every picture is our own render (see `render/README.md`): no stock photos or icons.
 - Tokens live in `src/pages/css/styles.css`. `--gutter` caps content at 80rem while band
