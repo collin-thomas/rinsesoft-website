@@ -6,7 +6,7 @@ Every picture on the site except the portrait is rendered from code with
 
 ```sh
 render/render.sh              # every scene
-render/render.sh hero stage0  # only these
+render/render.sh road stage0  # only these
 ```
 
 `scenes.py` holds the materials, the small building blocks, and one block per scene.
@@ -25,7 +25,7 @@ walnut, and screws up through the ledge would stop it lifting out, unseen. See `
 
 | Scenes | Where |
 | --- | --- |
-| `hero`, `hero-tall` | Homepage hero, and the social cards |
+| `road`, `road-tall` | Homepage hero, and the social cards |
 | `blend-*` | Homepage AI section. Here metal stands for rules and walnut for AI |
 | `stage0` to `stage3` | How we work; `stage2` is also on the thank-you page |
 | `guide-*` | One idea per guide: its header and its card on Resources; `guide-gap` is also the 404 page |

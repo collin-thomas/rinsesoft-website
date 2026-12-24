@@ -41,5 +41,5 @@ test("a card shows the page's own picture, and the homepage's when it has none",
     <main><h1>Headline</h1>${images}</main>`, "page.html").picture;
   assert.equal(page('<img src="/img/scenes/table-1600.webp"><img src="/img/scenes/leather-2400.webp">'), "/img/scenes/table-1600.webp");
   assert.equal(page('<img src="/img/scenes/leather-2400.webp">'), homePicture);
-  assert.equal(page('<img src="/img/scenes/hero-tall-1200.webp">'), homePicture);
+  assert.equal(page('<img src="/img/scenes/road-tall-1200.webp">'), homePicture);
 });

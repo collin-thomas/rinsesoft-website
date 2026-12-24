@@ -594,8 +594,8 @@ def horizon(at, w, h):
     ramp.color_ramp.interpolation = "EASE"
     low, high = ramp.color_ramp.elements
     low.position, low.color = .30, (2.6, 2.45, 2.2, 1)
-    high.position, high.color = .64, (.010, .014, .020, 1)
-    for height, colour in ((.38, (.85, .92, 1, 1)), (.49, (.16, .24, .34, 1))):
+    high.position, high.color = .78, (.010, .014, .020, 1)
+    for height, colour in ((.35, (.60, 1.0, 1.7, 1)), (.44, (.14, .42, 1.1, 1)), (.57, (.04, .13, .36, 1))):
         ramp.color_ramp.elements.new(height).color = colour
     links.new(where.outputs["Generated"], split.inputs["Vector"])
     links.new(split.outputs["Z"], ramp.inputs["Fac"])
@@ -742,13 +742,13 @@ def place_scene():
         bench(2, -1.2)
         front(1, 40000)
         camera((1, 4.5, 0), 30, 24, 150, 31, blur=3, focus=(0, 8, 3))
-    elif name in ("hero", "hero-tall"):  # the road ahead: where do you want to take your business?
+    elif name in ("road", "road-tall"):  # the road ahead: where do you want to take your business?
         landscape()
         sky(.16, .03)
         softbox((22, 40, -150), (10, 4, -50), 110, 22, 120000, (1, .94, .86))
         softbox((-50, 60, 20), (6, 0, -30), 60, 40, 90000, (.92, .96, 1))
         horizon((0, 10, -190), 700, 90)
-        if name == "hero":
+        if name == "road":
             camera((4, 6, -30), -5, 15, 78, 44, shift=(-.15, .055))
         else:
             camera((9, 6.4, -34), -5, 15, 78, 28)

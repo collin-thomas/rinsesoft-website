@@ -233,7 +233,7 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(text).toContain(`https://rinsesoft.com${path}`);
   }
-  for (const asset of ["/fonts/archivo-latin-variable.woff2", "/img/rinsesoft-logo-green.svg", "/img/scenes/hero-tall-480.webp"]) {
+  for (const asset of ["/fonts/archivo-latin-variable.woff2", "/img/rinsesoft-logo-green.svg", "/img/scenes/road-tall-480.webp"]) {
     const response = await request.get(asset);
     expect(response.ok()).toBe(true);
     expect(response.headers()["cache-control"]).toBe("public, max-age=2592000");
