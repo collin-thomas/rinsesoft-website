@@ -584,25 +584,25 @@ def land(x, z):
 
 
 def horizon(at, w, h):
-    """First light, far behind everything: an evening glow that fades to nothing at its edges."""
+    """Morning, far behind everything: brightest where the sky meets the land, clearing through blue to the dark."""
     m = bpy.data.materials.new("horizon")
     m.use_nodes = True
     nodes, links = m.node_tree.nodes, m.node_tree.links
     nodes.clear()
-    where, shape, ramp = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeTexGradient"), nodes.new("ShaderNodeValToRGB")
+    where, split, ramp = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeSeparateXYZ"), nodes.new("ShaderNodeValToRGB")
     light, end = nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeOutputMaterial")
-    shape.gradient_type = "SPHERICAL"
     ramp.color_ramp.interpolation = "EASE"
-    ramp.color_ramp.elements[0].color = (.0055, .0055, .0050, 1)
-    ramp.color_ramp.elements[1].color = (.62, .36, .20, 1)
-    middle = ramp.color_ramp.elements.new(.45)
-    middle.color = (.10, .055, .034, 1)
-    links.new(where.outputs["Object"], shape.inputs["Vector"])
-    links.new(shape.outputs["Fac"], ramp.inputs["Fac"])
+    low, high = ramp.color_ramp.elements
+    low.position, low.color = .30, (2.6, 2.45, 2.2, 1)
+    high.position, high.color = .64, (.010, .014, .020, 1)
+    for height, colour in ((.38, (.85, .92, 1, 1)), (.49, (.16, .24, .34, 1))):
+        ramp.color_ramp.elements.new(height).color = colour
+    links.new(where.outputs["Generated"], split.inputs["Vector"])
+    links.new(split.outputs["Z"], ramp.inputs["Fac"])
     links.new(ramp.outputs["Color"], light.inputs["Color"])
     links.new(light.outputs["Emission"], end.inputs["Surface"])
     mesh = bpy.data.meshes.new("horizon")
-    mesh.from_pydata([(-9, 0, -9), (9, 0, -9), (9, 0, 9), (-9, 0, 9)], [], [(0, 1, 2, 3)])
+    mesh.from_pydata([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [], [(0, 1, 2, 3)])
     mesh.materials.append(m)
     o = bpy.data.objects.new("horizon", mesh)
     o.location, o.scale = put(*at), (w / 2, 1, h / 2)
@@ -640,8 +640,8 @@ def landscape(step=.55, cell=.4):
     for points, faces in sheets.values():
         solid(points, faces, "walnut-sheet")
 
-    # The road: one ribbon of polished metal that follows every bend.
-    points, count = [], int((z1 + 104) / .2)
+    # The road: one ribbon of polished metal that follows every bend and ends at the crest, before its far side shows.
+    points, count = [], int((z1 + 4 + 77) / .2)
     for k in range(count + 1):
         z = z1 + 4 - k * .2
         (x, y), (ahead, _), (behind, _) = road(z), road(z - .1), road(z + .1)
@@ -750,9 +750,9 @@ def place_scene():
     elif name in ("hero", "hero-tall"):  # the road ahead: where do you want to take your business?
         landscape()
         sky(.16, .03)
-        softbox((22, 40, -150), (10, 4, -50), 110, 22, 120000, (1, .80, .60))
+        softbox((22, 40, -150), (10, 4, -50), 110, 22, 120000, (1, .94, .86))
         softbox((-50, 60, 20), (6, 0, -30), 60, 40, 90000, (.92, .96, 1))
-        horizon((16, 6, -190), 190, 60)
+        horizon((0, 10, -190), 700, 90)
         if name == "hero":
             camera((4, 6, -30), -5, 15, 78, 44, shift=(-.15, .055))
         else:

@@ -25,7 +25,8 @@ npm run build
 
 The build generates a unique 1200x630 JPEG social card for every page at
 `dist/img/og/`, using that page's visible H1 headline, the white
-logo, the homepage landscape, and the self-hosted Archivo font. Install the renderer once locally with
+logo, the page's own first picture (the homepage landscape when it has none), and the
+self-hosted Archivo font. Install the renderer once locally with
 `npx playwright install chromium`; Netlify installs it before building.
 Cards use `.jpg` URLs, JPEG quality 85, and matching `image/jpeg` metadata,
 following the format used by the original social image and Bascik's docs.
@@ -147,13 +148,14 @@ restraint: no pictures of knobs, stitching, or car parts. The rules:
 
 - Pictures share one voice (brushed metal, walnut, leather, soft light on black) and vary their
   subject to suit the words beside them: a road ahead, joinery, businesses, arches, a table.
-  No single part is picked out in walnut as a code. Joints are real dovetails that would hold.
+  Materials have no fixed meaning across the site, except in the AI section,
+  where metal is rules and walnut is AI. Joints are real dovetails that would hold.
 - Knurling is machined metal in low light behind interior page headings (`.knurled`), never a trim.
 - One sentence per heading, saying one thing. No sentence ends in a preposition.
-- The logo is white on dark. The brand's green outlines the one button on a
-  dark band and appears nowhere else.
+- The logo is white on dark. The main button on a dark band is white: green
+  fought the browns, and a rendered metal button looked like a plaque.
 - One typeface, Archivo, set wide for headings and at normal width for text.
-- Every picture is our own render (see `render/README.md`): no stock photos or icons.
+- Every picture except the founder portrait is our own render (see `render/README.md`): no stock photos or icons.
 - Tokens live in `src/pages/css/styles.css`. `--gutter` caps content at 80rem while band
   colors run edge to edge, so pages hold from 360px to very wide screens.
 

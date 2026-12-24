@@ -26,9 +26,6 @@
   --on-ink: #ffffff;
   --on-ink-dim: #c9c4bd;
 
-  /* The logo's green. Only the outline of the one button on a dark band uses it: a solid fill looked cheap. */
-  --brand: #d4ff00;
-
   /* The one warm color, taken from the walnut in the pictures. */
   --walnut: #7a4a2b;
 
@@ -152,11 +149,11 @@ a {
   line-height: 1.1;
 }
 
-/* On a dark band the one button is outlined in the brand's green. */
+/* On a dark band the one button is white. */
 .button.on-dark {
-  background: transparent;
-  border: 2px solid var(--brand);
-  color: var(--on-ink);
+  background: var(--bg-secondary);
+  border-color: var(--bg-secondary);
+  color: var(--text-main);
 }
 
 .text-link.on-dark {
@@ -165,8 +162,8 @@ a {
 
 @media (hover: hover) {
   .button.on-dark:hover {
-    background: color-mix(in oklab, var(--brand) 14%, transparent);
-    border-color: var(--brand);
+    background: var(--bg-tint);
+    border-color: var(--bg-tint);
   }
 
   .text-link.on-dark:hover {

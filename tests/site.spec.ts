@@ -78,7 +78,9 @@ for (const path of paths) {
         if (new URL(request.url()).origin !== "http://127.0.0.1:8081") external.push(request.url());
       });
       page.on("response", (response) => {
-        if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+        // The missing page itself answers 404, as it should; nothing it loads may.
+        const expected = path === "/404" && response.request().isNavigationRequest() ? 404 : 200;
+        if (response.status() !== expected && response.status() !== 304) errors.push(`${response.status()} ${response.url()}`);
       });
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -375,15 +377,16 @@ test("the homepage loads only its hero picture eagerly", async ({ page }) => {
   await expect(page.getByTestId("founder-preview-about")).toHaveAttribute("href", "/about");
 });
 
-test("the brand green only outlines the main button on a dark band", async ({ page }) => {
+test("the main button on a dark band is white, and no green is left on the page", async ({ page }) => {
   await page.goto("/");
-  const green = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap((element) => {
-    const style = getComputedStyle(element);
-    return ["color", "backgroundColor", "borderTopColor"]
-      .filter((property) => style[property as "color"] === "rgb(212, 255, 0)")
-      .map((property) => `${element.getAttribute("data-testid")} ${property}`);
-  }));
-  expect(green).toEqual(["home-hero-consultation borderTopColor", "discovery-cta-contact borderTopColor"]);
+  for (const button of ["home-hero-consultation", "discovery-cta-contact"]) {
+    await expect(page.getByTestId(button)).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  }
+  const green = await page.evaluate(() => [...document.querySelectorAll("*")].filter((element) => {
+    const { color, backgroundColor, borderTopColor } = getComputedStyle(element);
+    return [color, backgroundColor, borderTopColor].some((value) => /rgb\((204|212|224), 255, /.test(value));
+  }).length);
+  expect(green).toBe(0);
 });
 
 for (const width of [390, 970, 1440]) {
@@ -432,10 +435,8 @@ test("the homepage shows six kinds of business, each with its own picture", asyn
   const pictures = new Set<string>();
   for (const picture of await cards.locator("img").all()) {
     await picture.scrollIntoViewIfNeeded();
-    pictures.add(await picture.evaluate(async (image: HTMLImageElement) => {
-      await image.decode();
-      return new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, "");
-    }));
+    await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    pictures.add(await picture.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, "")));
   }
   expect(pictures.size).toBe(6);
 });
@@ -477,9 +478,13 @@ for (const width of [1100, 1440, 1920, 2560, 5120]) {
         const context = canvas.getContext("2d")!;
         context.drawImage(image, 0, 0);
         const pixels = context.getImageData(0, 0, image.width, image.height).data;
-        let lightest = 0;
-        for (let i = 0; i < pixels.length; i += 4) lightest = Math.max(lightest, luminance(pixels.subarray(i, i + 3)));
-        return (luminance(color.match(/[\d.]+/g)!.map(Number)) + 0.05) / (lightest + 0.05);
+        const word = luminance(color.match(/[\d.]+/g)!.map(Number));
+        let worst = 21;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const behind = luminance(pixels.subarray(i, i + 3));
+          worst = Math.min(worst, (Math.max(word, behind) + 0.05) / (Math.min(word, behind) + 0.05));
+        }
+        return worst;
       }, { shot, color });
       expect(contrast).toBeGreaterThanOrEqual(least);
     }

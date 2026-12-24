@@ -3,7 +3,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { html } from "@bascik/bascik/html";
 import { chromium } from "@playwright/test";
 import { socialImagePath } from "../src/lib/social-image.ts";
-import { ogContent } from "./og-content.ts";
+import { homePicture, ogContent } from "./og-content.ts";
 
 const outDir = process.env.BASCIK_OUT_DIR;
 if (!outDir) throw new Error("BASCIK_OUT_DIR is required to generate OG images.");
@@ -21,7 +21,6 @@ async function pageFiles(directory: string): Promise<string[]> {
 const assets = new Map([
   ["/font.woff2", { path: join(outDir, "fonts/archivo-latin-variable.woff2"), contentType: "font/woff2" }],
   ["/logo.svg", { path: join(outDir, "img/rinsesoft-logo-white.svg"), contentType: "image/svg+xml" }],
-  ["/scene.webp", { path: join(outDir, "img/scenes/hero-1700.webp"), contentType: "image/webp" }],
 ]);
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 let count = 0;
@@ -29,7 +28,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    const asset = url.origin === "https://og-assets.invalid" && assets.get(url.pathname);
+    const scene = url.pathname.startsWith("/img/scenes/") && { path: join(outDir, url.pathname), contentType: "image/webp" };
+    const asset = url.origin === "https://og-assets.invalid" && (assets.get(url.pathname) ?? scene);
     if (!asset) throw new Error(`Unexpected network request while rendering OG card: ${url}`);
     await route.fulfill({ contentType: asset.contentType, body: await readFile(asset.path) });
   });
@@ -37,7 +37,7 @@ try {
   for (const file of await pageFiles(outDir)) {
     const path = relative(outDir, file).split(sep).join("/").replace(/\.html$/, "");
     const pagePath = path === "index" ? "/" : `/${path.replace(/\/index$/, "/")}`;
-    const { headline } = ogContent(await readFile(file, "utf8"), file);
+    const { headline, picture } = ogContent(await readFile(file, "utf8"), file);
     await page.setContent(String(html`<!DOCTYPE html>
       <html lang="en"><head><meta charset="utf-8"><style>
         @font-face {
@@ -52,15 +52,16 @@ try {
           color: #fff; background: #12100f; font-family: Archivo, sans-serif;
           display: flex; flex-direction: column; justify-content: space-between;
         }
-        .scene { position: absolute; top: 0; left: -108px; height: 560px; width: auto; mask-image: linear-gradient(#000 70%, transparent); }
-        .shade { position: absolute; inset: 0; background: linear-gradient(in oklab to right, #12100f 12%, transparent 80%), linear-gradient(in oklab to bottom, #12100f, transparent 35%); }
+        .scene { position: absolute; top: 0; right: 0; height: 630px; width: 900px; object-fit: cover; }
+        .scene.wide { width: 1200px; }
+        .shade { position: absolute; inset: 0; background: linear-gradient(in oklab to right, #12100f 26%, rgb(18 16 15 / 0.82) 46%, transparent 70%); }
         .logo { position: relative; width: 300px; height: auto; }
         h1 {
           position: relative; max-width: 620px; font-size: 52px; line-height: 1.1; font-weight: 560;
           font-stretch: 116%; letter-spacing: -1px; text-wrap: balance; white-space: pre-line; text-shadow: 0 0 24px #12100f;
         }
       </style></head><body>
-        <img class="scene" src="https://og-assets.invalid/scene.webp" alt=""><div class="shade"></div>
+        <img class="${picture === homePicture ? "scene wide" : "scene"}" src="https://og-assets.invalid${picture}" alt=""><div class="shade"></div>
         <img class="logo" src="https://og-assets.invalid/logo.svg" alt="Rinsesoft">
         <h1>${headline.replaceAll(". ", ".\n")}</h1>
       </body></html>`));
