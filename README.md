@@ -156,7 +156,8 @@ restraint: no pictures of knobs, stitching, or car parts. The rules:
   where metal is rules and walnut is AI. Joints are real dovetails that would hold.
 - Knurling is machined metal in low light behind interior page headings (`.knurled`), never a trim.
 - One sentence per heading, saying one thing. No sentence ends in a preposition.
-- The logo is white on dark. The main button on a dark band is white: green
+- The logo keeps its green (`#D4FF00`): RINSE and R are white, SOFT and S are green. It is the only
+  green on the site. The main button on a dark band is white: green
   fought the browns, and a rendered metal button looked like a plaque.
 - One typeface, Archivo, set wide for headings and at normal width for text.
 - Every picture except the founder portrait is our own render (see `render/README.md`): no stock photos or icons.

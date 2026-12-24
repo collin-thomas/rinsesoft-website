@@ -1,7 +1,7 @@
 import { parse, type DefaultTreeAdapterMap } from "parse5";
 
 /** The homepage's picture, for pages without one of their own. */
-export const homePicture = "/img/scenes/hero-1700.webp";
+export const homePicture = "/img/scenes/road-1700.webp";
 
 export function ogContent(source: string, file: string): { headline: string; description: string; picture: string } {
   const elements: DefaultTreeAdapterMap["element"][] = [];
@@ -24,6 +24,6 @@ export function ogContent(source: string, file: string): { headline: string; des
   const found = elements.filter((element) => element.tagName === "img")
     .map((element) => element.attrs.find((attr) => attr.name === "src")?.value ?? "")
     .find((src) => src.startsWith("/img/scenes/") && !src.includes("/leather-"));
-  const picture = !found || found.includes("/hero-") ? homePicture : found;
+  const picture = !found || found.includes("/road-") ? homePicture : found;
   return { headline, description, picture };
 }

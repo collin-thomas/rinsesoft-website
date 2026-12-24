@@ -60,7 +60,7 @@ p {
   .scene-image {
     aspect-ratio: 5 / 4;
     object-fit: cover;
-    mask-image: linear-gradient(transparent, #000 30%);
+    mask-image: linear-gradient(transparent, #000 14%);
   }
 }
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Renders the site's pictures and writes the responsive WebP files. See README.md.
 #   render/render.sh                 every scene
-#   render/render.sh hero stage0     only these
+#   render/render.sh road stage0     only these
 #   SKIP_RENDER=1 render/render.sh   only convert the PNGs that are already in $PNG_DIR
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,8 +20,8 @@ while read -r scene width height samples widths; do
     cwebp -quiet -q 80 -alpha_q 85 -m 6 -resize "$w" 0 "$png/$scene.png" -o "$out/$scene-$w.webp"
   done
 done <<'SCENES'
-hero 2880 1215 220 1700 2880
-hero-tall 1200 1200 200 480 800 1200
+road 2880 1215 220 1700 2880
+road-tall 1200 1200 200 480 800 1200
 stage0 1600 1000 180 600 1000 1600
 stage1 1600 1000 180 600 1000 1600
 stage2 1600 1000 180 600 1000 1600
@@ -40,6 +40,7 @@ business-make 1200 800 160 400 800 1200
 business-move 1200 800 160 400 800 1200
 business-home 1200 800 160 400 800 1200
 business-group 1200 800 160 400 800 1200
+guide-group 1600 1000 180 600 1000 1600
 guide-gap 1600 1000 180 600 1000 1600
 guide-beam 1600 1000 180 600 1000 1600
 guide-steps 1600 1000 180 600 1000 1600

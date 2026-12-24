@@ -9,7 +9,7 @@ declare global {
 const paths = [
   "/", "/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check",
   "/resources", "/privacy", "/success", "/404",
-  ...["business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "outsourcing-renamed", "capture-business-knowledge",
+  ...["bring-in-an-acquired-company", "business-problem-roadmap", "when-to-add-engineering", "outsourced-engineering", "outsourcing-renamed", "capture-business-knowledge",
     "ai-automation-readiness", "trustworthy-ai-assistant"].map((guide) => `/resources/${guide}`),
 ];
 
@@ -233,7 +233,7 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   for (const path of ["/services", "/how-we-work", "/about", "/contact", "/owner-bottlenecks", "/business-check", "/privacy"]) {
     expect(text).toContain(`https://rinsesoft.com${path}`);
   }
-  for (const asset of ["/fonts/archivo-latin-variable.woff2", "/img/rinsesoft-logo-white.svg", "/img/scenes/hero-tall-480.webp"]) {
+  for (const asset of ["/fonts/archivo-latin-variable.woff2", "/img/rinsesoft-logo-green.svg", "/img/scenes/road-tall-480.webp"]) {
     const response = await request.get(asset);
     expect(response.ok()).toBe(true);
     expect(response.headers()["cache-control"]).toBe("public, max-age=2592000");
@@ -241,6 +241,17 @@ test("crawler metadata and company profiles are consistent", async ({ page, requ
   await page.goto("/success");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you.");
+});
+
+test("the page's icons and the logo given to search engines all exist", async ({ page, request }) => {
+  await page.goto("/");
+  const icons = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"]').evaluateAll(
+    (links) => links.map((link) => link.getAttribute("href")!));
+  const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
+  const logos = data.filter((entry) => entry.logo).map((entry) => new URL(entry.logo).pathname);
+  expect(icons).toHaveLength(3);
+  expect(logos).toHaveLength(1);
+  for (const asset of [...icons, ...logos]) expect((await request.get(asset)).status(), asset).toBe(200);
 });
 
 test("privacy page explains contact-form and third-party data handling", async ({ page }) => {
@@ -362,8 +373,11 @@ test("an unknown address answers with the 404 page", async ({ page }) => {
 
 test("every guide on the resources page has its own picture", async ({ page }) => {
   await page.goto("/resources");
-  const pictures = await page.getByTestId("resource-card").locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
-  expect(new Set(pictures).size).toBe(8);
+  const cards = page.getByTestId("resource-card");
+  const pictures = await cards.locator("img").evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
+  expect(pictures.length).toBeGreaterThan(0);
+  expect(pictures).toHaveLength(await cards.count());
+  expect(new Set(pictures).size).toBe(pictures.length);
 });
 
 test("how we work shows four stages and the terms", async ({ page }) => {

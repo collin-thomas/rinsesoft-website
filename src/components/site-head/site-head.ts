@@ -46,7 +46,7 @@ export default async () => {
       description:
         "Rinsesoft is a process and technology firm for growing companies. As your fractional CTO and outsourced engineering team, we help revenue grow faster than headcount.",
       url: home,
-      logo: new URL(`${base}/img/apple-touch-icon-v2.png`, site).toString(),
+      logo: new URL(`${base}/img/apple-touch-icon-v3.png`, site).toString(),
       sameAs: company.profiles.map((profile) => profile.url),
     })}</script>
     ${pagePath === "/" ? html`<script type="application/ld+json">${json({
