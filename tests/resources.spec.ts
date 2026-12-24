@@ -113,7 +113,7 @@ test("resources are discoverable and article metadata matches visible content", 
 test("the renamed-outsourcing article links to the outsourced engineering guide and cites its sources", async ({ page }) => {
   await page.goto("/resources/outsourcing-renamed");
   const guide = page.getByTestId("outsourcing-word-guide");
-  for (const source of ["devsu", "exploding-topics", "axios", "acciyo"]) {
+  for (const source of ["trends", "devsu", "axios", "acciyo"]) {
     await expect(guide.getByTestId(`outsourcing-word-guide-source-${source}`)).toHaveAttribute("href", /^https:\/\//);
   }
   await guide.getByTestId("outsourcing-word-guide-outsourced").click();

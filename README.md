@@ -25,7 +25,7 @@ npm run build
 
 The build generates a unique 1200x630 JPEG social card for every page at
 `dist/img/og/`, using that page's visible H1 headline, the white
-logo, the rendered joinery, and the self-hosted Archivo font. Install the renderer once locally with
+logo, the homepage landscape, and the self-hosted Archivo font. Install the renderer once locally with
 `npx playwright install chromium`; Netlify installs it before building.
 Cards use `.jpg` URLs, JPEG quality 85, and matching `image/jpeg` metadata,
 following the format used by the original social image and Bascik's docs.
@@ -171,7 +171,7 @@ discoverability foundations, not guarantees of search ranking or AI recommendati
 
 The alternative interactive funnel is linked from the owner bottleneck guide. Visitors choose owner dependency,
 growth friction, or unclear numbers, then answer a branch-specific follow-up.
-Only their matching starting point is shown. Back and Start over let them explore
+Only their matching starting point is shown. Back and Start again let them explore
 other paths. Answers stay in page memory: no submission, browser storage, or lead
 gate. Without JavaScript, all six starting points are readable instead.
 The walkthrough at `/business-check` uses one-click navigation. Selecting a radio card advances
