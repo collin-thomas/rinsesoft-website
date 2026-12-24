@@ -17,12 +17,11 @@ const unlisted = ["/success", "/404"];
 
 for (const path of paths) {
   for (const width of [375, 390, 412, 480, 481, 899, 900, 901, 1099, 1100, 1440]) {
-    test(`${path} stays stable when the font arrives late at ${width}px`, async ({ page }) => {
-      let releaseFont: (() => void) | undefined;
-      const fontGate = new Promise<void>((resolve) => { releaseFont = resolve; });
-      await page.route("**/fonts/archivo-latin-variable.woff2", async (route) => {
-        await fontGate;
-        await route.continue();
+    test(`${path} shows its typeface from the first paint at ${width}px`, async ({ page }) => {
+      const fontRequests: string[] = [];
+      await page.route("**/fonts/**", async (route) => {
+        fontRequests.push(route.request().url());
+        await route.abort();
       });
       await page.addInitScript(() => {
         window.fontLayoutShiftScore = 0;
@@ -36,34 +35,37 @@ for (const path of paths) {
         }).observe({ type: "layout-shift", buffered: true });
       });
       await page.setViewportSize({ width, height: 900 });
-      try {
-        await page.goto(path, { waitUntil: "domcontentloaded" });
-        await expect.poll(() => page.evaluate(() =>
-          performance.getEntriesByName("first-contentful-paint").length,
-        )).toBe(1);
-        expect(await page.evaluate(() => document.fonts.status)).toBe("loading");
-        const before = await page.locator("header, main, main h1, main section").evaluateAll(
-          (elements) => elements.map((element) => {
-            const { x, y, width, height } = element.getBoundingClientRect();
-            return { x, y, width, height };
-          }),
-        );
-        releaseFont?.();
-        await page.evaluate(() => document.fonts.ready);
-        await page.evaluate(() => new Promise<void>((resolve) => {
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-        }));
-        const after = await page.locator("header, main, main h1, main section").evaluateAll(
-          (elements) => elements.map((element) => {
-            const { x, y, width, height } = element.getBoundingClientRect();
-            return { x, y, width, height };
-          }),
-        );
-        expect(after).toEqual(before);
-        expect(await page.evaluate(() => window.fontLayoutShiftScore)).toBe(0);
-      } finally {
-        releaseFont?.();
-      }
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await expect.poll(() => page.evaluate(() =>
+        performance.getEntriesByName("first-contentful-paint").length,
+      )).toBe(1);
+      const geometry = () => page.locator("header, main, main h1, main section").evaluateAll(
+        (elements) => elements.map((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x, y, width, height };
+        }),
+      );
+      const before = await geometry();
+      await page.waitForLoadState("load");
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }));
+      expect(await geometry()).toEqual(before);
+      expect(await page.evaluate(() => window.fontLayoutShiftScore)).toBe(0);
+      // With `font-display: optional`, a font that misses the first paint is not used for the whole visit.
+      const [ours, fallback] = await page.evaluate(() => ["Archivo, monospace", "monospace"].map((family) => {
+        const sample = document.createElement("span");
+        sample.style.cssText = `position: absolute; white-space: nowrap; font: 540 40px ${family}`;
+        sample.textContent = "Where do you want to take your business?";
+        document.body.append(sample);
+        const { width } = sample.getBoundingClientRect();
+        sample.remove();
+        return width;
+      }));
+      expect(ours).not.toBe(fallback);
+      // Every character on the page is in the built-in font, so the full file is never fetched.
+      expect(fontRequests).toEqual([]);
     });
   }
 }

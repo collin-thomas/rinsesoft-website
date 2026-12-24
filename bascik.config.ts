@@ -1,7 +1,7 @@
 import { defineConfig } from "@bascik/bascik/config";
 
 export default defineConfig({
-  assets: { inlineStyles: ["src/pages/css/styles.css"] },
+  assets: { inlineStyles: ["src/pages/css/font.css", "src/pages/css/styles.css"] },
   http: {
     // This server only previews and tests the site; Netlify serves it. The full suite is faster than the default limit.
     rateLimit: false,

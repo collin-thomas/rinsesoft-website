@@ -53,11 +53,15 @@ published from the correct location.
 
 ## Performance and validation
 
-The small global stylesheet is inlined by Bascik. Archivo is self-hosted as a
-preloaded Latin variable WOFF2 font, with its license in `src/pages/fonts/`.
-It uses `font-display: optional` to prevent a late font download from reflowing
-already-visible text. Fast or cached loads use Archivo; slow loads retain the
-system fallback for that visit rather than causing layout shift.
+The small global stylesheet is inlined by Bascik, and so is the font. The site uses
+Archivo at weights 400 to 700 and widths 100% to 116%, and `scripts/embed-font.sh`
+writes that cut into `src/pages/css/font.css`, so the first visit shows it without
+waiting for a second download. Run the script again after using a new weight, width
+or symbol. `site-head` starts unpacking the font in the head, which keeps text from
+moving when it appears, and the built-in cut uses `font-display: block` because it never waits on the
+network; with `optional`, Chrome sometimes skipped it for the whole visit. The full Latin
+file and its license stay in `src/pages/fonts/`; browsers fetch it only for a
+character outside the cut, such as é, and the build draws the social cards with it.
 Logo images reserve their dimensions; footer images are lazy-loaded. The build
 also generates `llms.txt` from indexable pages. Company profile links and
 structured-data `sameAs` values share `src/lib/site.ts`.
@@ -78,8 +82,8 @@ npm test
 
 The browser tests cover the public routes at mobile, desktop, and breakpoint-edge
 widths, form validation, keyboard navigation, no-JavaScript behavior, and
-crawler metadata. Delayed-font tests require zero layout shift and unchanged
-section geometry after the download completes. The Netlify form is never
+crawler metadata. The first-paint tests require the site's own typeface, zero layout
+shift, unchanged section geometry and no font download. The Netlify form is never
 submitted by tests.
 
 For Lighthouse, serve the production build with `npx bascik --server` and audit
