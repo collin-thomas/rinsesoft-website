@@ -30,6 +30,7 @@ walnut, and screws up through the ledge would stop it lifting out, unseen. See `
 | `stage0` to `stage3` | How we work; `stage2` is also on the thank-you page |
 | `guide-*` | One idea per guide: its header and its card on Resources; `guide-gap` is also the 404 page |
 | `guide-group` | The acquisition guide: the homepage model from the other side |
+| `guide-portion` | The guide on software people avoid: a few pieces set out from the many behind them |
 | `knurl` | Behind interior page headings |
 | `business-*` | Homepage: the kinds of business, as models on walnut bases |
 | `bridge` | Homepage: the first small piece |
