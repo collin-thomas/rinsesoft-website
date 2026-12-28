@@ -414,6 +414,57 @@ def stacks():
             box(0, 0, 0, 1.88, 1.88, 1.88, ALU)
 
 
+def train(cars):
+    """A model railway on a curved walnut board: an engine at the near end and the cars it pulls, all on one curve."""
+    cx, cz, r = -36, 6, 40
+
+    def arc(inner, outer, y, h, mat, start=-125, end=22):
+        turn = [math.radians(start + i * (end - start) / 120) for i in range(121)]
+        rim = [(cx + outer * math.cos(t), cz + outer * math.sin(t)) for t in turn]
+        prism(rim + [(cx + inner * math.cos(t), cz + inner * math.sin(t)) for t in reversed(turn)], y, h, mat)
+
+    def on_track(along):
+        """A place on the curve, measured back from the engine; z runs forward along the track."""
+        t = math.radians(12) - along / r
+        return within(cx + r * math.cos(t), cz + r * math.sin(t), -math.degrees(t))
+
+    def wheels(at):
+        for z in at:
+            box(0, .5, z, 1.5, .3, 1.7, DARK)
+            for s in (-1, 1):
+                for axle in (-.5, .5):
+                    box(s * .72, .36, z + axle, .18, .64, .64, DARK)
+
+    arc(r - 4, r + 4, -1.2, 1.2, "walnut-base")
+    for s in (-1, 1):
+        arc(r + s * .72 - .08, r + s * .72 + .08, .16, .2, ALU)
+    for i in range(110):
+        with on_track(i * .9 - 6):
+            box(0, 0, 0, 2.5, .16, .36, DARK)
+    with on_track(0):  # the engine: a deck, a long hood, a cab, a short nose
+        wheels((-2.1, 2.1))
+        box(0, 1, 0, 2, .3, 7, ALU)
+        box(0, 1.3, -1.1, 1.5, 1.7, 4.4, ALU)
+        box(0, 1.3, 1.95, 2, 2.2, 1.5, ALU)
+        box(0, 1.3, 3, 1.4, 1, .7, ALU)
+        box(0, 2.5, 2.72, 1.6, .65, .06, DARK)
+        for s in (-1, 1):
+            box(s * 1.01, 2.5, 1.95, .06, .65, .9, DARK)
+            for i in range(6):
+                box(s * .76, 1.7, -2.8 + i * .65, .06, .8, .3, DARK)
+        for i in range(3):
+            box(0, 3, -2.3 + i * 1.1, .8, .16, .7, DARK)
+    for i in range(cars):
+        with on_track(6.7 + i * 6):
+            wheels((-1.75, 1.75))
+            box(0, 1, 0, 1.9, .3, 5.4, ALU)
+            box(0, 1.3, 0, 1.8, 1.5, 5.1, ALU)
+            for s in (-1, 1):
+                for j in range(7):
+                    box(s * .93, 1.3, -2.4 + j * .8, .1, 1.5, .14, ALU)
+            box(0, 1.05, 3, .25, .2, .8, DARK)
+
+
 def guide(idea):
     if idea == "gap":  # the part that is missing
         bar(-60, 0, "r")
@@ -471,6 +522,9 @@ def guide(idea):
         for i in range(6):
             box((i % 3 - 1) * 3.9, .7, 2 + (i // 3 - .5) * 3.9, 2, 2, 2, ALU)
         camera((0, 3, -1), 24, 24, 56, 32)
+    elif idea == "train":  # one engine, and a longer train behind it
+        train(12)
+        camera((-1.5, .5, -3), 34, 24, 88, 27)
     else:
         raise SystemExit(f"unknown guide: {idea}")
 
@@ -744,6 +798,10 @@ def place_scene():
         bench(2, -1.2)
         front(1, 26000)
         camera((0, 2.4, 3), -34, 30, 100, 26)
+    elif name == "guide-train":  # a model like the ones for each kind of business, in the same light
+        guide("train")
+        bench(2, -1.2)
+        front(1, 26000)
     elif name.startswith("guide-"):  # one idea per guide
         guide(name.removeprefix("guide-"))
         bench()
