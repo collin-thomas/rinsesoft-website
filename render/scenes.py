@@ -471,6 +471,17 @@ def guide(idea):
         for i in range(6):
             box((i % 3 - 1) * 3.9, .7, 2 + (i // 3 - .5) * 3.9, 2, 2, 2, ALU)
         camera((0, 3, -1), 24, 24, 56, 32)
+    elif idea == "site":  # clear ground: the plan is laid out and the first corner stands
+        box(0, 0, 0, 34, 1.2, 22, "walnut-base")
+        for x, z, w, d in ((0, -6, 22.7, .7), (0, 6, 22.7, .7), (-11, 0, .7, 11.3), (11, 0, .7, 11.3), (-3, 0, .7, 11.3), (4, -2.4, 13.3, .7), (4.5, 1.8, .7, 7.7)):
+            box(x, 1.2, z, w, .55, d, ALU)
+        for i in range(4):  # the first corner
+            box(-11 + i * 2.6, 1.75, -6, .55, 5, .55, ALU)
+            if i:
+                box(-11, 1.75, -6 + i * 2.6, .55, 5, .55, ALU)
+        box(-7.1, 6.75, -6, 8.35, .5, .7, ALU)
+        box(-11, 6.75, -1.79, .7, .5, 7.72, ALU)
+        camera((0, 1.8, 0), 28, 34, 60, 34)
     else:
         raise SystemExit(f"unknown guide: {idea}")
 

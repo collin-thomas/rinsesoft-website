@@ -31,6 +31,7 @@ walnut, and screws up through the ledge would stop it lifting out, unseen. See `
 | `guide-*` | One idea per guide: its header and its card on Resources; `guide-gap` is also the 404 page |
 | `guide-group` | The acquisition guide: the homepage model from the other side |
 | `guide-portion` | The guide on software people avoid: a few pieces set out from the many behind them |
+| `guide-site` | The guide for companies with no technology: clear ground, with the plan laid out |
 | `knurl` | Behind interior page headings |
 | `business-*` | Homepage: the kinds of business, as models on walnut bases |
 | `bridge` | Homepage: the first small piece |
